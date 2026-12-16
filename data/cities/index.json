@@ -1,0 +1,9 @@
+{
+ "about": "Cities the site can serve. The site loads <id>.json for the chosen city. bbox is [west, south, east, north] and is used to pick the city from a photo's or phone's location.",
+ "default": "bengaluru",
+ "cities": [
+  {"id": "bengaluru", "name": {"en": "Bengaluru", "kn": "ಬೆಂಗಳೂರು", "hi": "बेंगलुरु", "te": "బెంగళూరు", "mr": "बेंगळुरू"}, "langs": ["en", "kn", "hi"], "bbox": [77.33, 12.66, 77.84, 13.23], "status": "pilot"},
+  {"id": "hyderabad", "name": {"en": "Hyderabad", "te": "హైదరాబాద్", "hi": "हैदराबाद", "kn": "ಹೈದರಾಬಾದ್", "mr": "हैदराबाद"}, "langs": ["en", "te", "hi"], "bbox": [78.14, 16.93, 78.85, 17.76], "status": "beta"},
+  {"id": "mumbai", "name": {"en": "Mumbai", "mr": "मुंबई", "hi": "मुंबई", "kn": "ಮುಂಬೈ", "te": "ముంబై"}, "langs": ["en", "mr", "hi"], "bbox": [72.77, 18.89, 72.99, 19.28], "status": "beta"}
+ ]
+}
