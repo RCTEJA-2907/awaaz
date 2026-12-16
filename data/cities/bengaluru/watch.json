@@ -1,0 +1,190 @@
+{
+  "city": "bengaluru",
+  "about": "Pages the weekly contact check opens, and the values each must still show. Generated from bengaluru.json; regenerate when contacts change.",
+  "pages": [
+    {
+      "id": "corp-central",
+      "url": "https://bengalurucentral.karnataka.gov.in/home",
+      "expect": [
+        "080-22975803",
+        "9480685702",
+        "adcdevelopmentbccc@gmail.com",
+        "adcrevenuebccc@gmail.com",
+        "bcccjccvr@gmail.com",
+        "bcccjcgdn@gmail.com",
+        "commissionerbccc@gmail.com",
+        "dceastbbmp@gmail.com"
+      ],
+      "waitFor": "Officers",
+      "dataPath": "corporations[central]"
+    },
+    {
+      "id": "corp-north",
+      "url": "https://bengalurunorth.karnataka.gov.in/home",
+      "expect": [
+        "080-22975936",
+        "080-28636671",
+        "9480685705",
+        "additionalcommissionerbncc@gmail.com",
+        "bengalurunorthcitycorporation@gmail.com",
+        "dcdasarahalli1@gmail.com",
+        "dcyel.bbmp@gmail.com",
+        "jcdasarahalli1@gmail.com",
+        "jcyel.bbmp@gmail.com"
+      ],
+      "waitFor": "Officers",
+      "dataPath": "corporations[north]"
+    },
+    {
+      "id": "corp-east",
+      "url": "https://bengalurueast.karnataka.gov.in/home",
+      "expect": [
+        "080-28512300",
+        "080-28512301",
+        "9480685706",
+        "acdbecc@gmail.com",
+        "adcrbecc@gmail.com",
+        "bbmp.dcmdpura@gmail.com",
+        "bbmpjcmahadevapura@gmail.com",
+        "commissioner.becc@gmail.com",
+        "dckrpuram.becc@gmail.com",
+        "jckrpuram@gmail.com"
+      ],
+      "waitFor": "Officers",
+      "dataPath": "corporations[east]"
+    },
+    {
+      "id": "corp-south",
+      "url": "https://bengalurusouth.karnataka.gov.in/home",
+      "expect": [
+        "080-22975703",
+        "080-26566362",
+        "9480685704",
+        "addl.comm.rev.bscc@gmail.com",
+        "bbmpacs@gmail.com",
+        "comm.south.gba@gmail.com",
+        "dcsouth.bbmp@gmail.com",
+        "gbaadditionalcommissionersouth@gmail.com",
+        "report.jcbom@rediffmail.com"
+      ],
+      "waitFor": "Officers",
+      "dataPath": "corporations[south]"
+    },
+    {
+      "id": "corp-west",
+      "url": "https://bengaluruwest.karnataka.gov.in/home",
+      "expect": [
+        "080-23463366",
+        "080-23561692",
+        "9480685703",
+        "addl.commbwcc2025@gmail.com",
+        "addtlcom.development@gmail.com",
+        "bbmp.dcwest@gmail.com",
+        "commissioner.bwcc@gmail.com",
+        "dcrrnagarzone01@gmail.com",
+        "jcrrnagar@gmail.com",
+        "report.jcwest@gmail.com"
+      ],
+      "waitFor": "Officers",
+      "dataPath": "corporations[west]"
+    },
+    {
+      "id": "gba-home",
+      "url": "https://gba.karnataka.gov.in/home",
+      "expect": [
+        "comm@bbmp.gov.in",
+        "1533",
+        "Namma Bengaluru"
+      ],
+      "waitFor": "Helpline",
+      "dataPath": "gba"
+    },
+    {
+      "id": "sahaaya-portal",
+      "url": "https://nammabengaluru.org.in/login",
+      "expect": [
+        "Namma Bengaluru"
+      ],
+      "dataPath": "sahaaya.url"
+    },
+    {
+      "id": "bswml",
+      "url": "https://bswml.karnataka.gov.in/",
+      "expect": [
+        "wa.me/919448197197",
+        "BSWML_GBA"
+      ],
+      "dataPath": "agencies.bswml"
+    },
+    {
+      "id": "btp-home",
+      "url": "https://btp.karnataka.gov.in/",
+      "expect": [
+        "wa.me/919480801800",
+        "blrcitytraffic"
+      ],
+      "dataPath": "agencies.trafficPolice"
+    },
+    {
+      "id": "btp-complaint",
+      "url": "https://btp.karnataka.gov.in/complaint/en",
+      "expect": [
+        "COMPLAINT"
+      ],
+      "dataPath": "agencies.trafficPolice.complaintForm"
+    },
+    {
+      "id": "kspcb-iccc",
+      "url": "https://kspcb.karnataka.gov.in/node/520",
+      "expect": [
+        "080-25582559",
+        "iccc.kspcb@gmail.com"
+      ],
+      "dataPath": "agencies.kspcb"
+    },
+    {
+      "id": "bwssb",
+      "url": "https://bwssb.karnataka.gov.in/",
+      "expect": [
+        "1916",
+        "14420"
+      ],
+      "dataPath": "agencies.bwssb"
+    },
+    {
+      "id": "mla-list",
+      "url": "https://en.wikipedia.org/wiki/16th_Karnataka_Assembly",
+      "expect": [
+        "Vishwanath",
+        "Byre",
+        "Somashekar",
+        "Munirathna",
+        "Muniraju",
+        "Gopalaiah",
+        "Ashwath",
+        "Suresh",
+        "Srinivas",
+        "George",
+        "Raghu",
+        "Rizwan",
+        "Haris",
+        "Dinesh",
+        "Suresh Kumar",
+        "Priya Krishna",
+        "Krishnappa",
+        "Zameer",
+        "Garudachar",
+        "Ravi Subramanya",
+        "Ashoka",
+        "Ramalinga Reddy",
+        "Ramamurthy",
+        "Manjula",
+        "Satish Reddy",
+        "Shivanna",
+        "Basavaraj"
+      ],
+      "dataPath": "mlas",
+      "note": "Secondary source; a missing name means check whether that seat changed hands."
+    }
+  ]
+}
