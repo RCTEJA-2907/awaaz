@@ -24,7 +24,8 @@
         "checked": "2026-12-16",
         "note": "Deccan Herald, 10 Sep 2026: Sahaya 2.0 current, 3.0 in development"
       }
-    ]
+    ],
+    "checked": "2026-12-16"
   },
   "wasteWa": "919448197197",
   "trafficX": "blrcitytraffic",
@@ -89,7 +90,8 @@
         "url": "https://gba.karnataka.gov.in/home",
         "checked": "2026-12-16"
       }
-    ]
+    ],
+    "checked": "2026-12-16"
   },
   "corporations": [
     {
@@ -112,18 +114,21 @@
         {
           "role": "Commissioner",
           "name": "Jagadeesha G, IAS",
-          "email": "commissionerbccc@gmail.com"
+          "email": "commissionerbccc@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Development)",
           "name": "Venkatachalapathy R, IAS",
-          "email": "adcdevelopmentbccc@gmail.com"
+          "email": "adcdevelopmentbccc@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Revenue)",
           "name": "Lakshmamma P, KAS",
           "email": "adcrevenuebccc@gmail.com",
-          "note": "GBA home page lists bcccjccvr@gmail.com for this post; the corporation's own page lists this address"
+          "note": "GBA home page lists bcccjccvr@gmail.com for this post; the corporation's own page lists this address",
+          "checked": "2026-12-16"
         }
       ],
       "zones": [
@@ -137,7 +142,9 @@
           "deputyCommissioner": {
             "name": "Abdul Rub",
             "email": "dceastbbmp@gmail.com"
-          }
+          },
+          "name": "C.V. Raman Nagar",
+          "checked": "2026-12-16"
         },
         {
           "zone": 2,
@@ -150,7 +157,9 @@
             "name": "Shrinivas",
             "email": "dceastbbmp@gmail.com",
             "note": "Same address listed for both zones' DCs"
-          }
+          },
+          "name": "Gandhinagara",
+          "checked": "2026-12-16"
         }
       ],
       "sources": [
@@ -162,7 +171,8 @@
           "url": "https://gba.karnataka.gov.in/home",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     {
       "id": "north",
@@ -185,17 +195,20 @@
         {
           "role": "Commissioner",
           "name": "Pommala Sunil Kumar, IAS",
-          "email": "bengalurunorthcitycorporation@gmail.com"
+          "email": "bengalurunorthcitycorporation@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Development)",
           "name": "Mona Roat, IAS",
-          "email": "additionalcommissionerbncc@gmail.com"
+          "email": "additionalcommissionerbncc@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Revenue)",
           "name": "Sateesh Kumar, KAS",
-          "email": "jcdasarahalli1@gmail.com"
+          "email": "jcdasarahalli1@gmail.com",
+          "checked": "2026-12-16"
         }
       ],
       "zones": [
@@ -209,7 +222,10 @@
           "deputyCommissioner": {
             "name": "Amaregowda Patil",
             "email": "dcyel.bbmp@gmail.com"
-          }
+          },
+          "name": "Yelahanka",
+          "checked": "2026-12-16",
+          "zoneNumberNote": "Zone number follows the JC email (jcyel… = zone 1). The site's office addresses suggest the reverse; unconfirmed."
         },
         {
           "zone": 2,
@@ -221,7 +237,10 @@
           "deputyCommissioner": {
             "name": "Mangala Gowri",
             "email": "dcdasarahalli1@gmail.com"
-          }
+          },
+          "name": "Byatarayanapura",
+          "checked": "2026-12-16",
+          "zoneNumberNote": "Zone number follows the JC email (jcyel… = zone 1). The site's office addresses suggest the reverse; unconfirmed."
         }
       ],
       "sources": [
@@ -233,7 +252,8 @@
           "url": "https://gba.karnataka.gov.in/home",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     {
       "id": "east",
@@ -256,17 +276,20 @@
         {
           "role": "Commissioner",
           "name": "Ramesh D S, IAS",
-          "email": "commissioner.becc@gmail.com"
+          "email": "commissioner.becc@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Development)",
           "name": "Lokhande Snehal Sudhakar, IAS",
-          "email": "acdbecc@gmail.com"
+          "email": "acdbecc@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Revenue)",
           "name": "Dr Prajna Ammembala, KAS",
-          "email": "adcrbecc@gmail.com"
+          "email": "adcrbecc@gmail.com",
+          "checked": "2026-12-16"
         }
       ],
       "zones": [
@@ -281,11 +304,12 @@
           "deputyCommissioner": {
             "name": "Shashikumar",
             "email": "bbmp.dcmdpura@gmail.com"
-          }
+          },
+          "checked": "2026-12-16"
         },
         {
           "zone": 2,
-          "name": "K.R. Puram",
+          "name": "K.R. Pura",
           "office": "Old Madras Road, opp. Govt Hospital, K.R. Puram, Bengaluru 560036",
           "jointCommissioner": {
             "name": "Dr Yatish Ullal, KAS",
@@ -294,7 +318,8 @@
           "deputyCommissioner": {
             "name": "Veena Prabhu",
             "email": "dckrpuram.becc@gmail.com"
-          }
+          },
+          "checked": "2026-12-16"
         }
       ],
       "sources": [
@@ -306,7 +331,8 @@
           "url": "https://gba.karnataka.gov.in/home",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     {
       "id": "south",
@@ -330,17 +356,20 @@
           "role": "Commissioner",
           "name": "Ramesh K N, IAS",
           "email": "comm.south.gba@gmail.com",
-          "note": "Footer on the corporation site misspells it as …@gmail.comm; officer card and GBA page say @gmail.com"
+          "note": "Footer on the corporation site misspells it as …@gmail.comm; officer card and GBA page say @gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Development)",
           "name": "Naveen Kumar Raju S, IAS",
-          "email": "gbaadditionalcommissionersouth@gmail.com"
+          "email": "gbaadditionalcommissionersouth@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Revenue)",
           "name": "Rachappa, KAS",
-          "email": "addl.comm.rev.bscc@gmail.com"
+          "email": "addl.comm.rev.bscc@gmail.com",
+          "checked": "2026-12-16"
         }
       ],
       "zones": [
@@ -355,7 +384,8 @@
           "deputyCommissioner": {
             "name": "Gagana",
             "email": "dcsouth.bbmp@gmail.com"
-          }
+          },
+          "checked": "2026-12-16"
         },
         {
           "zone": 2,
@@ -369,7 +399,8 @@
             "name": "D K Babu",
             "email": null,
             "note": "No email listed"
-          }
+          },
+          "checked": "2026-12-16"
         }
       ],
       "sources": [
@@ -381,7 +412,8 @@
           "url": "https://gba.karnataka.gov.in/home",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     {
       "id": "west",
@@ -404,24 +436,27 @@
         {
           "role": "Commissioner",
           "name": "Shilpa Nag, IAS",
-          "email": "commissioner.bwcc@gmail.com"
+          "email": "commissioner.bwcc@gmail.com",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Development, in charge)",
           "name": "Kavitha Rajaram, KAS",
           "email": "addtlcom.development@gmail.com",
-          "note": "GBA home page lists addl.commbwcc2025@gmail.com for this post"
+          "note": "GBA home page lists addl.commbwcc2025@gmail.com for this post",
+          "checked": "2026-12-16"
         },
         {
           "role": "Additional Commissioner (Revenue)",
           "name": "Kavitha Rajaram, KAS",
-          "email": "addl.commbwcc2025@gmail.com"
+          "email": "addl.commbwcc2025@gmail.com",
+          "checked": "2026-12-16"
         }
       ],
       "zones": [
         {
           "zone": 1,
-          "name": "Rajarajeshwari Nagar",
+          "name": "Rajarajeshwarinagar",
           "office": "18th Cross Road, Ideal Homes Township, Rajarajeshwari Nagar, Bengaluru 560098",
           "jointCommissioner": {
             "name": "M.S.N Babu, KAS",
@@ -430,11 +465,12 @@
           "deputyCommissioner": {
             "name": "Shankarappa Vanikyala",
             "email": "dcrrnagarzone01@gmail.com"
-          }
+          },
+          "checked": "2026-12-16"
         },
         {
           "zone": 2,
-          "name": "Rajajinagar / West",
+          "name": "Malleshwaram",
           "office": "No. 161, 2nd Floor, 26th Cross, 19th Main, 2nd Block, Rajajinagar, Bengaluru 560010",
           "jointCommissioner": {
             "name": "Dr Shruthi M.K, KAS",
@@ -443,7 +479,8 @@
           "deputyCommissioner": {
             "name": "Manjunath Swamy L",
             "email": "bbmp.dcwest@gmail.com"
-          }
+          },
+          "checked": "2026-12-16"
         }
       ],
       "sources": [
@@ -455,7 +492,8 @@
           "url": "https://gba.karnataka.gov.in/home",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     }
   ],
   "agencies": {
@@ -481,7 +519,8 @@
           "url": "https://bswml.karnataka.gov.in/",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     "trafficPolice": {
       "name": "Bengaluru Traffic Police",
@@ -506,7 +545,8 @@
           "checked": "2026-12-16",
           "note": "WhatsApp link wa.me/919480801800 and embedded X timeline @blrcitytraffic on home page"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     "cityPolice": {
       "name": "Bengaluru City Police",
@@ -526,7 +566,8 @@
           "url": "https://www.instagram.com/blrcitypolice/",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     "kspcb": {
       "name": "Karnataka State Pollution Control Board",
@@ -552,7 +593,8 @@
           "url": "https://kspcb.karnataka.gov.in/node/520",
           "checked": "2026-12-16"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     },
     "bwssb": {
       "name": "Bengaluru Water Supply and Sewerage Board",
@@ -569,7 +611,8 @@
           "checked": "2026-12-16",
           "note": "'Helpline numbers: Call center-1916, Safa Mitra -14420'"
         }
-      ]
+      ],
+      "checked": "2026-12-16"
     }
   },
   "routingSuggestion": {
@@ -625,7 +668,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA, Yelahanka | Former Chairman, BDA', 27K followers (Google index of profile)",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 151,
@@ -641,7 +685,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA: K R Pura Constituency, Ex Minister', 7.7K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 152,
@@ -657,7 +702,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Minister for Bengaluru Development… MLA | Byatarayanapura', 360K followers. Note: @krishnabyregowda is an unrelated personal account",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 153,
@@ -675,7 +721,8 @@
         "evidence": "Bio 'MLA Yeshwantpur Constituency', 27K followers",
         "checked": "2026-12-16"
       },
-      "note": "Expelled from BJP in 2025; sits as independent"
+      "note": "Expelled from BJP in 2025; sits as independent",
+      "checked": "2026-12-16"
     },
     {
       "no": 154,
@@ -693,7 +740,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA Rajarajeshwarinagar | Former Minister', 35K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 155,
@@ -710,7 +758,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA, Dasarahalli Assembly Constituency', 19K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 156,
@@ -726,7 +775,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Former Minister | MLA, Mahalakshmi Layout', 11K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 157,
@@ -742,7 +792,8 @@
         "status": "confirmed",
         "evidence": "Profile 'Dr. C. N. Ashwath Narayan', 60K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 158,
@@ -758,7 +809,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Official account | Transport Minister… | MLA Hebbal Constituency', 79K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 159,
@@ -774,7 +826,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA Pulikeshi Nagar Bengaluru 2023', 5.5K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 160,
@@ -790,7 +843,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Minister for Energy and Tourism… MLA - Sarvagna Nagar', 8.2K followers. Office account: @kjgeorgeoffice",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 161,
@@ -806,7 +860,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA from Sir CV Raman Nagar constituency', 4.6K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 162,
@@ -822,7 +877,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Minister for Food, Civil Supplies… | MLA - Shivajinagar', 98K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 163,
@@ -838,7 +894,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Official account of N.A. Haris, MLA, Shantinagar… Chairman, BDA', 94K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 164,
@@ -854,7 +911,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA: Gandhinagara Constituency, Bengaluru', 57K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 165,
@@ -870,7 +928,8 @@
         "status": "verified",
         "evidence": "Verified badge; bio 'MLA Rajajinagar, Bangalore', 4.1K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 166,
@@ -886,7 +945,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA Govindarajanagar', 24K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 167,
@@ -903,7 +963,8 @@
         "evidence": "Bio '… Congress | MLA Vijayanagar', 10K followers",
         "checked": "2026-12-16"
       },
-      "note": "Not the same person as the BJP MLA M. Krishnappa of Bangalore South"
+      "note": "Not the same person as the BJP MLA M. Krishnappa of Bangalore South",
+      "checked": "2026-12-16"
     },
     {
       "no": 168,
@@ -919,7 +980,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Cabinet Minister for Housing… ಶಾಸಕ, ಚಾಮರಾಜಪೇಟೆ', 1M+ followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 169,
@@ -935,7 +997,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Official account of BJP MLA Chickpet Assembly Constituency', 3K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 170,
@@ -951,7 +1014,8 @@
         "status": "confirmed",
         "evidence": "Profile 'L.A. Ravi Subramanya', 32K followers, posts as MLA Basavanagudi",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 171,
@@ -968,7 +1032,8 @@
         "status": "confirmed",
         "evidence": "Bio 'Leader of the Opposition - Karnataka Legislative Assembly…', 64K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 172,
@@ -984,7 +1049,8 @@
         "status": "verified",
         "evidence": "Verified badge; bio 'Official Account | Minister for Forest, Ecology & Environment | MLA - BTM Layout', 36K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 173,
@@ -1000,7 +1066,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA Jayanagar | Founder, Raksha Foundation', 70K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 174,
@@ -1017,7 +1084,8 @@
         "status": "confirmed",
         "evidence": "Bio 'MLA, Mahadevapura Assembly Constituency', 3K followers",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 175,
@@ -1033,7 +1101,8 @@
         "status": "verified",
         "evidence": "Verified badge; bio 'official handle of Bommanahalli Constituency MLA', 37K followers. A second unverified account @msatishreddybjp (2.7K) also exists",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 176,
@@ -1049,7 +1118,8 @@
         "status": "unverified",
         "evidence": "Only candidate found: bio 'Mla Bangalore south constituency', 193 followers, 4 posts, no verified badge. Do not tag until confirmed",
         "checked": "2026-12-16"
-      }
+      },
+      "checked": "2026-12-16"
     },
     {
       "no": 177,
@@ -1064,7 +1134,8 @@
         "evidence": "Verified badge; bio 'Official Account of MLA, Anekal… Chairman - KSPCB', 6K followers",
         "checked": "2026-12-16"
       },
-      "note": "Mostly outside the GBA area"
+      "note": "Mostly outside the GBA area",
+      "checked": "2026-12-16"
     }
   ],
   "mlaSources": [
@@ -1086,5 +1157,23 @@
   "notFound": [
     "Per-ward or division executive engineer emails: corporation sites list only commissioners, joint and deputy commissioners. Use the zone joint commissioner for engineering complaints, or get engineer lists by RTI.",
     "Sahaaya deep links or a public API: none found; the portal needs login."
+  ],
+  "boundaries": {
+    "wards": "bengaluru/wards.geojson",
+    "acs": "bengaluru/acs.geojson",
+    "lookup": "Find the ward containing the point and use its corporation, zone and ac_no. If no ward contains it, fall back to acs.geojson for the constituency."
+  },
+  "watch": "bengaluru/watch.json",
+  "changelog": [
+    {
+      "date": "2026-12-16",
+      "what": "First verified dataset: GBA, 5 corporations, agencies, 28 MLAs with Instagram handles.",
+      "source": "Official sites listed in each entry's sources"
+    },
+    {
+      "date": "2026-12-16",
+      "what": "Added zone names (matching ward data), a checked date on every entry, ward and constituency boundary files, and a weekly automated re-check.",
+      "source": "OpenCity GBA ward delimitation 2025; DataMeet assembly constituencies"
+    }
   ]
 }

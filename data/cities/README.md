@@ -4,6 +4,21 @@ One JSON file per city. `bengaluru.json` is the first.
 
 The top-level keys `name`, `sahaaya`, `wasteWa`, `trafficX`, `police`, `igPage` and `acs` use the same shape as the `CITY` object in `web/index.html`, so the site can load the file in place of the inline object. Everything else (`gba`, `corporations`, `agencies`, `mlas`, `routingSuggestion`) is extra detail the site doesn't read yet.
 
+## Boundaries (location → ward, constituency)
+
+- `bengaluru/wards.geojson` holds the 369 GBA wards (2025 delimitation, public domain via OpenCity). Each ward's properties are `ward_no`, `ward_name`, `ward_name_kn`, `corporation` (an id in `corporations[]`), `zone` (1 or 2), `zone_name` and `ac_no`.
+- `bengaluru/acs.geojson` holds the 28 assembly constituencies (DataMeet, CC BY 2.5 India). Each constituency's properties are `no` and `name`, matching `mlas[]`.
+- To look up a location, find the ward that contains the point and read everything from it. Use `acs.geojson` only for points outside every ward. That file is slightly shifted: on 23 of 369 wards, the ward centre falls in a different constituency from the official one. The ward file's `ac_no` is the authoritative value.
+- North City Corporation's zone numbering is unconfirmed. The joint commissioners' email names and the zone office addresses disagree on which zone is which.
+
+## Keeping it current
+
+- Every entry has a `checked` date. When you re-verify a value, bump the date. When a value changes, also add a `changelog` entry.
+- `bengaluru/watch.json` lists the official pages to check and the values each page must still show.
+- The `Weekly contact check` GitHub Action runs every Monday at 09:00 IST. It opens each page in a browser and opens (or comments on) the issue "Contact check: official pages changed" when a value disappears or a new email address appears. It closes that issue once everything matches again.
+- The Karnataka government sites refuse connections from GitHub's US servers, so the weekly Action can only check the Sahaaya portal and the MLA list itself. The other 11 pages show up as "not checked" and don't open an issue. To check every page, run the same check from a computer in India: `npm i --no-save playwright && npx playwright install chromium && node tools/check-contacts.mjs`. It writes `contact-check.md`.
+- Instagram can't be checked automatically. Re-check Instagram handles by hand every few months, and after the GBA corporator elections.
+
 Every Instagram entry has a `status`:
 
 - `verified`: the profile has Instagram's verified badge, and its bio names the role.
