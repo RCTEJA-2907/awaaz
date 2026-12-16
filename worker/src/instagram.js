@@ -24,6 +24,12 @@ async function ig(env, path, params, method = 'POST') {
   return j;
 }
 
+// Used by /health?deep=1: proves the token works without publishing anything.
+export async function igWhoami(env) {
+  try { const j = await ig(env, '/me', { fields: 'user_id,username' }, 'GET'); return { ok: true, username: j.username }; }
+  catch (e) { return { ok: false, error: e.message }; }
+}
+
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function waitReady(env, id) {
   for (let i = 0; i < 12; i++) {

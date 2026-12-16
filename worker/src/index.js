@@ -2,7 +2,7 @@
 // POST /analyse  {images:[{mime,data}], lang, gps:{lat,lng}, area, city}
 //   -> {category, title, statement, area_guess}
 import Anthropic from '@anthropic-ai/sdk';
-import { submit, image, admin, refreshToken, igToken } from './instagram.js';
+import { submit, image, admin, refreshToken, igToken, igWhoami } from './instagram.js';
 
 const CATS = ['road', 'waste', 'water', 'light', 'noise', 'traffic', 'footpath', 'tree', 'other'];
 const LANGS = { en: 'English', kn: 'Kannada', hi: 'Hindi', ta: 'Tamil', te: 'Telugu', ml: 'Malayalam', mr: 'Marathi', bn: 'Bengali' };
@@ -69,7 +69,11 @@ export default {
     const url = new URL(request.url), origin = request.headers.get('Origin') || '';
     const h = cors(origin, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: h ? 204 : 403, headers: h || {} });
-    if (url.pathname === '/health') return json({ ok: true, ai: !!env.ANTHROPIC_API_KEY, model: env.CLAUDE_MODEL, instagram: !!(env.STORE && await igToken(env)), review: env.AUTO_PUBLISH !== 'true' }, 200, h || {});
+    if (url.pathname === '/health') {
+      const out = { ok: true, ai: !!env.ANTHROPIC_API_KEY, model: env.CLAUDE_MODEL, instagram: !!(env.STORE && await igToken(env)), review: env.AUTO_PUBLISH !== 'true' };
+      if (out.instagram && url.searchParams.get('deep') === '1') out.instagram_account = await igWhoami(env);
+      return json(out, 200, h || {});
+    }
     if (url.pathname.startsWith('/img/') && request.method === 'GET') return image(env, url.pathname.slice(5));
     if (url.pathname === '/admin') return admin(env, url.origin, request);
     if (url.pathname === '/post' && request.method === 'POST') {
