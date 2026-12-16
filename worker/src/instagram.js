@@ -117,7 +117,7 @@ export async function admin(env, origin, request) {
   // The key can come from the link (?key=) or from the sign-in form, which avoids
   // problems with symbols like + & # in a typed URL. Whitespace from pasting is ignored.
   const key = String(f?.get('key') || url.searchParams.get('key') || '').trim();
-  const want = String(env.ADMIN_KEY || '').trim();
+  const want = String(env.ADMIN_KEY || env.ADMIN_PASSWORD || '').trim(); // either name works
   if (!want || key !== want) {
     const msg = key ? '<p class="err">That key does not match. Check for a missing or extra character.</p>' : '';
     return new Response(`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awaaz review</title>
