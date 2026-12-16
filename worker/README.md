@@ -5,7 +5,7 @@ Free serverless backend for the website. It holds the AI key, so nothing secret 
 - `POST /analyse`: photos in, draft complaint out (`category`, `title`, `statement`, `area_guess`).
 - `GET /health`: shows whether the AI key is set.
 
-AI: Claude API via the official `@anthropic-ai/sdk`, with structured JSON output. The model is `CLAUDE_MODEL` in `wrangler.toml`: `claude-opus-5-5` (default, most capable) or `claude-haiku-5-5` (about 40x cheaper per report).
+AI: Claude API via the official `@anthropic-ai/sdk`, with structured JSON output. The model is `CLAUDE_MODEL` in `wrangler.toml`: `claude-haiku-5-5` (default, lowest cost) or `claude-opus-5-5` (most capable, about 40x the cost per report).
 
 Protection: only origins in `ALLOWED_ORIGINS` can call it, max 4 images per request, and 8 requests per minute per IP.
 
