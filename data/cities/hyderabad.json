@@ -1,0 +1,925 @@
+{
+ "$schema_note": "City channel data for Awaaz. Same shape as bengaluru.json. `text` holds city-specific UI strings per language (the site falls back to English for a missing language). `routes` lists the filing steps per issue type.",
+ "id": "hyderabad",
+ "checked": "2026-12-16",
+ "status": "beta",
+ "name": {
+  "en": "Hyderabad",
+  "te": "హైదరాబాద్",
+  "hi": "हैदराबाद",
+  "kn": "ಹೈದರಾಬಾದ್",
+  "mr": "हैदराबाद"
+ },
+ "langs": [
+  "en",
+  "te",
+  "hi"
+ ],
+ "bbox": [
+  78.14,
+  16.93,
+  78.85,
+  17.76
+ ],
+ "center": [
+  17.385,
+  78.4867
+ ],
+ "sahaaya": {
+  "name": "MyCURE (GHMC)",
+  "url": "https://play.google.com/store/search?q=MyCURE%20GHMC&c=apps",
+  "phone": "040-21111111",
+  "note": "No official store link found; the link searches Google Play."
+ },
+ "wasteWa": "918125966586",
+ "trafficX": "HYDTP",
+ "police": "100",
+ "igPage": "@awaaz_india_2026",
+ "acs": [
+  "Patancheru",
+  "Medchal",
+  "Malkajgiri",
+  "Quthbullapur",
+  "Kukatpally",
+  "Uppal",
+  "Ibrahimpatnam",
+  "L. B. Nagar",
+  "Maheshwaram",
+  "Rajendranagar",
+  "Serilingampally",
+  "Musheerabad",
+  "Malakpet",
+  "Amberpet",
+  "Khairatabad",
+  "Jubilee Hills",
+  "Sanathnagar",
+  "Nampally",
+  "Karwan",
+  "Goshamahal",
+  "Charminar",
+  "Chandrayangutta",
+  "Yakutpura",
+  "Bahadurpura",
+  "Secunderabad",
+  "Secunderabad Cantonment"
+ ],
+ "routes": {
+  "road": [
+   "email",
+   "sahaaya",
+   "share"
+  ],
+  "waste": [
+   "wasteWa",
+   "sahaaya",
+   "email"
+  ],
+  "water": [
+   "water",
+   "sahaaya",
+   "share"
+  ],
+  "light": [
+   "sahaaya",
+   "email",
+   "share"
+  ],
+  "noise": [
+   "police",
+   "share"
+  ],
+  "traffic": [
+   "trafficWa",
+   "trafficX",
+   "share"
+  ],
+  "footpath": [
+   "sahaaya",
+   "email",
+   "share"
+  ],
+  "tree": [
+   "sahaaya",
+   "email",
+   "share"
+  ],
+  "other": [
+   "sahaaya",
+   "email",
+   "share"
+  ]
+ },
+ "boundaries": {
+  "acs": "hyderabad/acs.geojson",
+  "lookup": "No ward map yet for the 2025 delimitation. Find the constituency containing the point; its MLA entry gives the likely corporation(s) and GHMC zone."
+ },
+ "core": {
+  "name": "Core Urban Region (CURE)",
+  "law": "Core Urban Region (Integrated Governance) Act, 2026",
+  "specialOfficer": "Jayesh Ranjan, IAS",
+  "note": "GHMC grew to 300 wards on 2 Dec 2025 by merging 27 local bodies, then was split into three corporations on 11 Feb 2026 (G.O.Ms. No. 55). Wards: GHMC 150, Cyberabad 76, Malkajgiri 74.",
+  "sources": [
+   {
+    "url": "https://www.deccanchronicle.com/southern-states/telangana/telangana-splits-ghmc-into-three-corporations-1936447",
+    "checked": "2026-12-16",
+    "note": "G.O.Ms. No. 55, 11 Feb 2026: GHMC split into GHMC, Cyberabad and Malkajgiri corporations; commissioners named"
+   }
+  ]
+ },
+ "corporations": [
+  {
+   "id": "ghmc",
+   "name": "Greater Hyderabad Municipal Corporation",
+   "short": "GHMC",
+   "website": "https://www.ghmc.gov.in/",
+   "helpline": [
+    "040-21111111"
+   ],
+   "address": "GHMC Head Office, Tank Bund Road, Lower Tank Bund, Hyderabad",
+   "whatsapp": "918125966586",
+   "whatsappNote": "Sanitation: garbage, debris dumping, overflowing bins. Send photos and location.",
+   "app": {
+    "name": "MyCURE",
+    "note": "GHMC app for complaints and services (Android and iOS), replaced MyGHMC in Feb 2026. No official store link found."
+   },
+   "x": "GHMCOnline",
+   "instagram": null,
+   "officers": [
+    {
+     "role": "Commissioner",
+     "name": "R. V. Karnan, IAS",
+     "email": "commissioner-ghmc@gov.in",
+     "status": "likely",
+     "note": "Address from an independent directory (hydatlas.com); gov.in domain. Not yet seen on ghmc.gov.in."
+    }
+   ],
+   "zones": [
+    {
+     "zone": "charminar",
+     "name": "Charminar",
+     "circles": [
+      "Santosh Nagar",
+      "Yakutpura",
+      "Malakpet",
+      "Charminar",
+      "Moosarambagh"
+     ],
+     "zonalCommissioner": {
+      "name": "S. Srinivas Reddy",
+      "email": "zcs.ghmc@gmail.com",
+      "status": "likely",
+      "note": "Old GHMC South Zone mailbox"
+     }
+    },
+    {
+     "zone": "golconda",
+     "name": "Golconda",
+     "circles": [
+      "Goshamahal",
+      "Karwan",
+      "Golconda",
+      "Mehdipatnam",
+      "Masab Tank"
+     ],
+     "zonalCommissioner": {
+      "name": "G. Mukunda Reddy",
+      "email": "zcgolcondaghmc@gmail.com",
+      "status": "unverified"
+     }
+    },
+    {
+     "zone": "khairatabad",
+     "name": "Khairatabad",
+     "circles": [
+      "Khairatabad",
+      "Jubilee Hills",
+      "Borabanda",
+      "Yousufguda",
+      "Ameerpet"
+     ],
+     "zonalCommissioner": {
+      "name": "Priyanka Ala, IAS",
+      "email": "zcc.ghmc@gmail.com",
+      "status": "likely",
+      "note": "Old GHMC Central Zone mailbox"
+     }
+    },
+    {
+     "zone": "rajendranagar",
+     "name": "Rajendranagar",
+     "circles": [
+      "Rajendranagar",
+      "Attapur",
+      "Bahadurpura",
+      "Falaknuma",
+      "Chandrayangutta",
+      "Jangammet"
+     ],
+     "zonalCommissioner": {
+      "name": "Manda Makarandu, IAS",
+      "email": "zcrajendranagarghmc@gmail.com",
+      "status": "unverified"
+     }
+    },
+    {
+     "zone": "secunderabad",
+     "name": "Secunderabad",
+     "circles": [
+      "Kavadiguda",
+      "Musheerabad",
+      "Amberpet",
+      "Tarnaka",
+      "Mettuguda"
+     ],
+     "zonalCommissioner": {
+      "name": "K. A. Mangatayaru",
+      "email": "zc.north.ghmc@gmail.com",
+      "status": "likely",
+      "note": "Old GHMC North Zone mailbox"
+     }
+    },
+    {
+     "zone": "shamshabad",
+     "name": "Shamshabad",
+     "circles": [
+      "Adibatla",
+      "Badangpet",
+      "Jalpally",
+      "Shamshabad"
+     ],
+     "zonalCommissioner": {
+      "name": "K. Chandrakala",
+      "email": "zcshamshabad.ghmc@gmail.com",
+      "status": "unverified"
+     }
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.deccanchronicle.com/southern-states/telangana/telangana-splits-ghmc-into-three-corporations-1936447",
+     "checked": "2026-12-16",
+     "note": "G.O.Ms. No. 55, 11 Feb 2026: GHMC split into GHMC, Cyberabad and Malkajgiri corporations; commissioners named"
+    },
+    {
+     "url": "https://deccanchronicle.com/southern-states/telangana/ghmc-cyberabad-malkajgiri-municipal-corporations-zones-and-circles-1936494",
+     "checked": "2026-12-16",
+     "note": "Zones and circles of each corporation"
+    },
+    {
+     "url": "https://www.deccanchronicle.com/amp/southern-states/telangana/find-your-civic-body-on-whatsapp-1942297",
+     "checked": "2026-12-16",
+     "note": "Sanitation WhatsApp numbers of the three corporations (7-8 Mar 2026)"
+    },
+    {
+     "url": "https://hydatlas.com/corporation/ghmc/",
+     "checked": "2026-12-16",
+     "note": "Independent directory, not an official site. Zonal commissioner emails come from here only."
+    },
+    {
+     "url": "https://telanganatoday.com/ghmcs-mycure-replaces-older-myghmc-platform-for-citizens-to-report-civic-issues",
+     "checked": "2026-12-16",
+     "note": "MyCURE replaces MyGHMC; GHMC WhatsApp 8125966586 (9 Mar 2026)"
+    },
+    {
+     "url": "https://telanganatoday.com/ghmc-adds-more-power-to-citizens-enhances-grievance-system",
+     "checked": "2026-12-16",
+     "note": "Call centre 040-2111 1111 (2021 article; still widely cited)"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  {
+   "id": "cyberabad",
+   "name": "Cyberabad Municipal Corporation",
+   "short": "CMC",
+   "website": "https://cmc.telangana.gov.in/",
+   "helpline": [],
+   "address": "NAC building, Madhapur, Hyderabad",
+   "whatsapp": "919063421347",
+   "whatsappNote": "Sanitation complaints with photos and location (Mar 2026); also used for civic grievances (Sep 2026).",
+   "instagram": null,
+   "officers": [
+    {
+     "role": "Commissioner",
+     "name": "G. Srijana, IAS",
+     "email": null
+    }
+   ],
+   "zones": [
+    {
+     "zone": "serilingampally",
+     "name": "Serilingampally",
+     "circles": [
+      "Narsingi",
+      "Patancheru",
+      "Ameenpur",
+      "Miyapur",
+      "Serilingampally"
+     ]
+    },
+    {
+     "zone": "kukatpally",
+     "name": "Kukatpally",
+     "circles": [
+      "Madhapur",
+      "Allwyn Colony",
+      "Kukatpally",
+      "Moosapet"
+     ]
+    },
+    {
+     "zone": "quthbullapur",
+     "name": "Quthbullapur",
+     "circles": [
+      "Chintal",
+      "Jeedimetla",
+      "Kompally",
+      "Gajularamaram",
+      "Nizampet",
+      "Dundigal",
+      "Medchal"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.deccanchronicle.com/southern-states/telangana/telangana-splits-ghmc-into-three-corporations-1936447",
+     "checked": "2026-12-16",
+     "note": "G.O.Ms. No. 55, 11 Feb 2026: GHMC split into GHMC, Cyberabad and Malkajgiri corporations; commissioners named"
+    },
+    {
+     "url": "https://deccanchronicle.com/southern-states/telangana/ghmc-cyberabad-malkajgiri-municipal-corporations-zones-and-circles-1936494",
+     "checked": "2026-12-16",
+     "note": "Zones and circles of each corporation"
+    },
+    {
+     "url": "https://www.deccanchronicle.com/amp/southern-states/telangana/find-your-civic-body-on-whatsapp-1942297",
+     "checked": "2026-12-16",
+     "note": "Sanitation WhatsApp numbers of the three corporations (7-8 Mar 2026)"
+    },
+    {
+     "url": "https://telanganatoday.com/cyberabad-civic-body-launches-whatsapp-helpline-to-register-civic-grievances",
+     "checked": "2026-12-16",
+     "note": "Same WhatsApp number used for grievances, 30 Sep 2026"
+    }
+   ],
+   "checked": "2026-12-16",
+   "note": "No public email found for the commissioner or zones. cmc.telangana.gov.in did not respond to our checks."
+  },
+  {
+   "id": "malkajgiri",
+   "name": "Malkajgiri Municipal Corporation",
+   "short": "MMC",
+   "website": null,
+   "helpline": [],
+   "address": "HMDA building, Tarnaka, Hyderabad",
+   "whatsapp": "919063421300",
+   "whatsappNote": "Garbage, green waste and overflowing bins, with photos and location.",
+   "instagram": null,
+   "officers": [
+    {
+     "role": "Commissioner",
+     "name": "T. Vinay Krishna Reddy, IAS",
+     "email": null
+    }
+   ],
+   "zones": [
+    {
+     "zone": "malkajgiri",
+     "name": "Malkajgiri",
+     "circles": [
+      "Keesara",
+      "Alwal",
+      "Bowenpally",
+      "Moula Ali",
+      "Malkajgiri"
+     ]
+    },
+    {
+     "zone": "uppal",
+     "name": "Uppal",
+     "circles": [
+      "Ghatkesar",
+      "Kapra",
+      "Nacharam",
+      "Uppal",
+      "Boduppal"
+     ]
+    },
+    {
+     "zone": "lbnagar",
+     "name": "L. B. Nagar",
+     "circles": [
+      "Nagole",
+      "Saroornagar",
+      "L. B. Nagar",
+      "Hayathnagar"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.deccanchronicle.com/southern-states/telangana/telangana-splits-ghmc-into-three-corporations-1936447",
+     "checked": "2026-12-16",
+     "note": "G.O.Ms. No. 55, 11 Feb 2026: GHMC split into GHMC, Cyberabad and Malkajgiri corporations; commissioners named"
+    },
+    {
+     "url": "https://deccanchronicle.com/southern-states/telangana/ghmc-cyberabad-malkajgiri-municipal-corporations-zones-and-circles-1936494",
+     "checked": "2026-12-16",
+     "note": "Zones and circles of each corporation"
+    },
+    {
+     "url": "https://www.deccanchronicle.com/amp/southern-states/telangana/find-your-civic-body-on-whatsapp-1942297",
+     "checked": "2026-12-16",
+     "note": "Sanitation WhatsApp numbers of the three corporations (7-8 Mar 2026)"
+    }
+   ],
+   "checked": "2026-12-16",
+   "note": "No public email or website found yet. Holds a weekly Prajavani grievance day."
+  }
+ ],
+ "agencies": {
+  "hmwssb": {
+   "name": "Hyderabad Metropolitan Water Supply and Sewerage Board",
+   "handles": [
+    "water"
+   ],
+   "helpline": "155313",
+   "website": "https://www.hyderabadwater.gov.in/",
+   "sources": [
+    {
+     "url": "https://telanganatoday.com/ghmcs-mycure-replaces-older-myghmc-platform-for-citizens-to-report-civic-issues",
+     "checked": "2026-12-16",
+     "note": "Metro customer care 155313 for water and sewerage"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  "trafficPolice": {
+   "name": "Hyderabad City Police",
+   "handles": [
+    "traffic"
+   ],
+   "whatsapp": "919490616555",
+   "x": "HYDTP",
+   "emergency": "100",
+   "instagram": null,
+   "note": "WhatsApp is the Hyderabad City Police helpline for crime, traffic congestion and violations. Cyberabad (@CYBTRAFFIC on X) and Malkajgiri (formerly Rachakonda, @MalkajgiriCop) commissionerates cover the outer areas.",
+   "sources": [
+    {
+     "url": "https://www.deccanchronicle.com/amp/southern-states/telangana/report-crimes-traffic-issues-via-whatsapp-police-remind-citizens-1969597",
+     "checked": "2026-12-16",
+     "note": "WhatsApp 9490616555, 9 Jul 2026"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  "malkajgiriPolice": {
+   "name": "Malkajgiri Police Commissionerate (formerly Rachakonda)",
+   "whatsapp": "918712662111",
+   "x": "MalkajgiriCop",
+   "sources": [
+    {
+     "url": "https://telanganatoday.com/rachakonda-police-commissionerate-announces-new-whatsapp-contact-number",
+     "checked": "2026-12-16",
+     "note": "WhatsApp 87126 62111 (2023, as Rachakonda)"
+    }
+   ],
+   "checked": "2026-12-16",
+   "status": "likely"
+  }
+ },
+ "mlas": [
+  {
+   "no": 40,
+   "name": "Patancheru",
+   "reserved": null,
+   "mla": "Gudem Mahipal Reddy",
+   "party": "BRS (defected to INC)",
+   "corporations": [
+    "cyberabad"
+   ],
+   "zone": "serilingampally",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 43,
+   "name": "Medchal",
+   "reserved": null,
+   "mla": "Malla Reddy",
+   "party": "BRS",
+   "corporations": [
+    "malkajgiri",
+    "cyberabad"
+   ],
+   "zone": "malkajgiri",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 44,
+   "name": "Malkajgiri",
+   "reserved": null,
+   "mla": "Marri Rajashekar Reddy",
+   "party": "BRS",
+   "corporations": [
+    "malkajgiri"
+   ],
+   "zone": "malkajgiri",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 45,
+   "name": "Quthbullapur",
+   "reserved": null,
+   "mla": "K. P. Vivekanand Goud",
+   "party": "BRS",
+   "corporations": [
+    "cyberabad"
+   ],
+   "zone": "quthbullapur",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 46,
+   "name": "Kukatpally",
+   "reserved": null,
+   "mla": "Madhavaram Krishna Rao",
+   "party": "BRS",
+   "corporations": [
+    "cyberabad"
+   ],
+   "zone": "kukatpally",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 47,
+   "name": "Uppal",
+   "reserved": null,
+   "mla": "Bandari Lakshma Reddy",
+   "party": "BRS",
+   "corporations": [
+    "malkajgiri"
+   ],
+   "zone": "uppal",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 48,
+   "name": "Ibrahimpatnam",
+   "reserved": null,
+   "mla": "Malreddy Ranga Reddy",
+   "party": "INC",
+   "corporations": [
+    "ghmc",
+    "malkajgiri"
+   ],
+   "zone": "shamshabad",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 49,
+   "name": "L. B. Nagar",
+   "reserved": null,
+   "mla": "Devireddy Sudheer Reddy",
+   "party": "BRS",
+   "corporations": [
+    "malkajgiri"
+   ],
+   "zone": "lbnagar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 50,
+   "name": "Maheshwaram",
+   "reserved": null,
+   "mla": "Sabitha Indra Reddy",
+   "party": "BRS",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "shamshabad",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 51,
+   "name": "Rajendranagar",
+   "reserved": null,
+   "mla": "T. Prakash Goud",
+   "party": "BRS (defected to INC)",
+   "corporations": [
+    "ghmc",
+    "cyberabad"
+   ],
+   "zone": "rajendranagar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 52,
+   "name": "Serilingampally",
+   "reserved": null,
+   "mla": "Arekapudi Gandhi",
+   "party": "BRS (defected to INC)",
+   "corporations": [
+    "cyberabad"
+   ],
+   "zone": "serilingampally",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 57,
+   "name": "Musheerabad",
+   "reserved": null,
+   "mla": "Muta Gopal",
+   "party": "BRS",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "secunderabad",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 58,
+   "name": "Malakpet",
+   "reserved": null,
+   "mla": "Ahmed Bin Abdullah Balala",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "charminar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 59,
+   "name": "Amberpet",
+   "reserved": null,
+   "mla": "Kaleru Venkatesh",
+   "party": "BRS",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "secunderabad",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 60,
+   "name": "Khairatabad",
+   "reserved": null,
+   "mla": null,
+   "party": null,
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "khairatabad",
+   "instagram": null,
+   "checked": "2026-12-16",
+   "vacant": true,
+   "note": "Seat vacant: Telangana High Court disqualified Danam Nagender (18 Sep 2026), Supreme Court upheld it (24 Sep 2026); by-election pending."
+  },
+  {
+   "no": 61,
+   "name": "Jubilee Hills",
+   "reserved": null,
+   "mla": "Vallala Naveen Yadav",
+   "party": "INC",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "khairatabad",
+   "instagram": null,
+   "checked": "2026-12-16",
+   "note": "Won the November 2025 by-election after Maganti Gopinath (BRS) died."
+  },
+  {
+   "no": 62,
+   "name": "Sanathnagar",
+   "reserved": null,
+   "mla": "Talasani Srinivas Yadav",
+   "party": "BRS",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "khairatabad",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 63,
+   "name": "Nampally",
+   "reserved": null,
+   "mla": "Mohammad Majid Hussain",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "golconda",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 64,
+   "name": "Karwan",
+   "reserved": null,
+   "mla": "Kausar Mohiuddin",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "golconda",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 65,
+   "name": "Goshamahal",
+   "reserved": null,
+   "mla": "T. Raja Singh",
+   "party": "Independent (elected as BJP)",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "golconda",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 66,
+   "name": "Charminar",
+   "reserved": null,
+   "mla": "Mir Zulfeqar Ali",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "charminar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 67,
+   "name": "Chandrayangutta",
+   "reserved": null,
+   "mla": "Akbaruddin Owaisi",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "rajendranagar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 68,
+   "name": "Yakutpura",
+   "reserved": null,
+   "mla": "Jaffer Hussain",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "charminar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 69,
+   "name": "Bahadurpura",
+   "reserved": null,
+   "mla": "Mohammed Mubeen",
+   "party": "AIMIM",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "rajendranagar",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 70,
+   "name": "Secunderabad",
+   "reserved": null,
+   "mla": "T. Padma Rao Goud",
+   "party": "BRS",
+   "corporations": [
+    "ghmc"
+   ],
+   "zone": "secunderabad",
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 71,
+   "name": "Secunderabad Cantonment",
+   "reserved": "SC",
+   "mla": "Narayanan Sri Ganesh",
+   "party": "INC",
+   "corporations": [
+    "ghmc",
+    "malkajgiri"
+   ],
+   "zone": "secunderabad",
+   "instagram": null,
+   "checked": "2026-12-16",
+   "note": "Won the 2024 by-election. Much of this constituency is Secunderabad Cantonment Board land, not a municipal corporation."
+  }
+ ],
+ "mlaSources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/3rd_Telangana_Assembly",
+   "checked": "2026-12-16",
+   "note": "MLA names and parties"
+  },
+  {
+   "url": "https://telanganatoday.com/telangana-assembly-declares-khairatabad-seat-vacant-following-danam-nagender-disqualification",
+   "checked": "2026-12-16",
+   "note": "Khairatabad vacant (28 Sep 2026)"
+  }
+ ],
+ "corporators": {
+  "status": "none",
+  "note": "Council terms ended 10 Feb 2026. Elections for the three corporations are not yet scheduled."
+ },
+ "text": {
+  "en": {
+   "pilot": "Hyderabad (beta)",
+   "areaPh": "e.g. Road No. 12, Banjara Hills",
+   "landPh": "e.g. near KBR Park gate",
+   "st_emailP": "Opens your email app addressed to the GHMC zonal commissioner for your area, with the message filled in. Cyberabad and Malkajgiri corporations have not published emails yet.",
+   "st_sahaaya": "Register on the GHMC app or call centre",
+   "st_sahaayaP": "Copy the text and file it in the MyCURE app (GHMC), or call the GHMC call centre on 040-2111 1111. In Cyberabad or Malkajgiri, use the corporation WhatsApp step instead.",
+   "st_wasteWa": "Send to the corporation WhatsApp",
+   "st_wasteWaP": "Opens WhatsApp with the message ready, addressed to your corporation's sanitation line (GHMC 81259 66586, Cyberabad 90634 21347, Malkajgiri 90634 21300).",
+   "st_water": "Complain to the water board (HMWSSB)",
+   "st_waterP": "Copy the text and call HMWSSB customer care on 155313 for water supply, sewage or drains.",
+   "st_trafficWaP": "Opens a chat with the Hyderabad City Police WhatsApp helpline, 94906 16555, with the message ready.",
+   "st_trafficX": "Tag Hyderabad Traffic Police on X",
+   "st_trafficXP": "Opens X with a post addressed to @HYDTP. Add your photos before posting.",
+   "st_policeP": "For noise at night or a traffic danger, call 100 and give the location below.",
+   "call": "Call 100",
+   "foot": "Beta. Hyderabad contacts gathered on 16 Dec 2026 from news reports and directories; some are still being verified."
+  },
+  "te": {
+   "pilot": "హైదరాబాద్ (బీటా)",
+   "areaPh": "ఉదా: రోడ్ నం. 12, బంజారా హిల్స్",
+   "landPh": "ఉదా: KBR పార్క్ గేట్ దగ్గర",
+   "st_emailP": "మీ ప్రాంతపు GHMC జోనల్ కమిషనర్‌కు చిరునామా ఉన్న, సందేశం నింపిన ఈమెయిల్ తెరుచుకుంటుంది. సైబరాబాద్, మల్కాజ్‌గిరి కార్పొరేషన్లు ఇంకా ఈమెయిల్స్ ప్రకటించలేదు.",
+   "st_sahaaya": "GHMC యాప్ లేదా కాల్ సెంటర్‌లో నమోదు చేయండి",
+   "st_sahaayaP": "టెక్స్ట్ కాపీ చేసి MyCURE యాప్ (GHMC)లో ఫిర్యాదు చేయండి, లేదా GHMC కాల్ సెంటర్ 040-2111 1111కు కాల్ చేయండి. సైబరాబాద్ లేదా మల్కాజ్‌గిరిలో అయితే కార్పొరేషన్ వాట్సాప్ దశను వాడండి.",
+   "st_wasteWa": "కార్పొరేషన్ వాట్సాప్‌కు పంపండి",
+   "st_wasteWaP": "మీ కార్పొరేషన్ పారిశుద్ధ్య నంబర్‌కు (GHMC 81259 66586, సైబరాబాద్ 90634 21347, మల్కాజ్‌గిరి 90634 21300) సిద్ధమైన సందేశంతో వాట్సాప్ తెరుచుకుంటుంది.",
+   "st_water": "జల మండలికి (HMWSSB) ఫిర్యాదు చేయండి",
+   "st_waterP": "టెక్స్ట్ కాపీ చేసి నీటి సరఫరా, మురుగు లేదా డ్రైనేజీ కోసం HMWSSB కస్టమర్ కేర్ 155313కు కాల్ చేయండి.",
+   "st_trafficWaP": "హైదరాబాద్ సిటీ పోలీస్ వాట్సాప్ హెల్ప్‌లైన్ 94906 16555తో సిద్ధమైన సందేశంతో చాట్ తెరుచుకుంటుంది.",
+   "st_trafficX": "X లో హైదరాబాద్ ట్రాఫిక్ పోలీసులను ట్యాగ్ చేయండి",
+   "st_trafficXP": "@HYDTPకి ఉద్దేశించిన పోస్ట్‌తో X తెరుచుకుంటుంది. పోస్ట్ చేసే ముందు ఫోటోలు జోడించండి.",
+   "st_policeP": "రాత్రి శబ్దం లేదా ట్రాఫిక్ ప్రమాదానికి 100కు కాల్ చేసి కింది ప్రదేశం చెప్పండి.",
+   "call": "100కు కాల్ చేయండి",
+   "foot": "బీటా. హైదరాబాద్ సంప్రదింపులు 16 డిసెంబర్ 2026న వార్తలు, డైరెక్టరీల నుంచి సేకరించాం; కొన్నింటిని ఇంకా ధృవీకరిస్తున్నాం."
+  },
+  "hi": {
+   "pilot": "हैदराबाद (बीटा)",
+   "areaPh": "जैसे: रोड नं. 12, बंजारा हिल्स",
+   "landPh": "जैसे: KBR पार्क गेट के पास",
+   "st_emailP": "आपके इलाके के GHMC ज़ोनल कमिश्नर के पते और भरे हुए संदेश के साथ आपका ईमेल ऐप खुलता है. साइबराबाद और मल्काजगिरी निगमों ने अभी ईमेल प्रकाशित नहीं किए हैं.",
+   "st_sahaaya": "GHMC ऐप या कॉल सेंटर पर दर्ज करें",
+   "st_sahaayaP": "टेक्स्ट कॉपी करें और MyCURE ऐप (GHMC) में शिकायत दर्ज करें, या GHMC कॉल सेंटर 040-2111 1111 पर कॉल करें. साइबराबाद या मल्काजगिरी में निगम वाले व्हाट्सऐप कदम का इस्तेमाल करें.",
+   "st_wasteWa": "निगम के व्हाट्सऐप पर भेजें",
+   "st_wasteWaP": "आपके निगम की सफ़ाई लाइन (GHMC 81259 66586, साइबराबाद 90634 21347, मल्काजगिरी 90634 21300) पर तैयार संदेश के साथ व्हाट्सऐप खुलता है.",
+   "st_water": "जल बोर्ड (HMWSSB) से शिकायत करें",
+   "st_waterP": "टेक्स्ट कॉपी करें और पानी, सीवर या नाली के लिए HMWSSB कस्टमर केयर 155313 पर कॉल करें.",
+   "st_trafficWaP": "हैदराबाद सिटी पुलिस व्हाट्सऐप हेल्पलाइन 94906 16555 के साथ तैयार संदेश वाली चैट खुलती है.",
+   "st_trafficX": "X पर हैदराबाद ट्रैफ़िक पुलिस को टैग करें",
+   "st_trafficXP": "@HYDTP को संबोधित पोस्ट के साथ X खुलता है. पोस्ट करने से पहले तस्वीरें जोड़ें.",
+   "st_policeP": "रात के शोर या ट्रैफ़िक खतरे के लिए 100 पर कॉल करें और नीचे दी लोकेशन बताएँ.",
+   "call": "100 पर कॉल करें",
+   "foot": "बीटा. हैदराबाद के संपर्क 16 दिसंबर 2026 को खबरों और निर्देशिकाओं से जुटाए गए; कुछ की जाँच अभी जारी है."
+  }
+ },
+ "notFound": [
+  "Ward boundaries for the 2025 delimitation (300 wards) and the ward lists of the three corporations: no public GeoJSON or KML found.",
+  "Official emails for the Cyberabad and Malkajgiri commissioners and zones.",
+  "ghmc.gov.in key contacts page: could not be opened from our servers, so GHMC emails are marked likely or unverified until checked from India.",
+  "Instagram handles for the corporations and MLAs: not checked yet, so nothing is tagged."
+ ],
+ "changelog": [
+  {
+   "date": "2026-12-16",
+   "what": "First Hyderabad dataset: three corporations (GHMC, Cyberabad, Malkajgiri), WhatsApp lines, water board, police, 26 constituencies with MLAs.",
+   "source": "News reports and Wikipedia listed in each entry; official sites not reachable from our servers"
+  }
+ ]
+}

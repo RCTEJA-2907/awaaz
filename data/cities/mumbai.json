@@ -1,0 +1,1132 @@
+{
+ "$schema_note": "City channel data for Awaaz. Same shape as bengaluru.json. `text` holds city-specific UI strings per language (the site falls back to English for a missing language). `routes` lists the filing steps per issue type.",
+ "id": "mumbai",
+ "checked": "2026-12-16",
+ "status": "beta",
+ "name": {
+  "en": "Mumbai",
+  "mr": "मुंबई",
+  "hi": "मुंबई",
+  "kn": "ಮುಂಬೈ",
+  "te": "ముంబై"
+ },
+ "langs": [
+  "en",
+  "mr",
+  "hi"
+ ],
+ "bbox": [
+  72.77,
+  18.89,
+  72.99,
+  19.28
+ ],
+ "center": [
+  19.076,
+  72.8777
+ ],
+ "sahaaya": {
+  "name": "MyBMC MARG",
+  "url": "https://marg.mcgm.gov.in/",
+  "phone": "1916",
+  "android": null,
+  "note": "BMC complaint app and website (April 2026), replaced the older MyBMC complaint flow; tracks complaints from Logged to Resolved."
+ },
+ "wasteWa": "918999228999",
+ "trafficX": "MTPHereToHelp",
+ "police": "100",
+ "igPage": "@awaaz_india_2026",
+ "acs": [
+  "Borivali",
+  "Dahisar",
+  "Magathane",
+  "Mulund",
+  "Vikhroli",
+  "Bhandup West",
+  "Jogeshwari East",
+  "Dindoshi",
+  "Kandivali East",
+  "Charkop",
+  "Malad West",
+  "Goregaon",
+  "Versova",
+  "Andheri West",
+  "Andheri East",
+  "Vile Parle",
+  "Chandivali",
+  "Ghatkopar West",
+  "Ghatkopar East",
+  "Mankhurd Shivaji Nagar",
+  "Anushakti Nagar",
+  "Chembur",
+  "Kurla",
+  "Kalina",
+  "Vandre East",
+  "Vandre West",
+  "Dharavi",
+  "Sion Koliwada",
+  "Wadala",
+  "Mahim",
+  "Worli",
+  "Shivadi",
+  "Byculla",
+  "Malabar Hill",
+  "Mumbadevi",
+  "Colaba"
+ ],
+ "routes": {
+  "road": [
+   "email",
+   "sahaaya",
+   "share"
+  ],
+  "waste": [
+   "wasteWa",
+   "sahaaya",
+   "email"
+  ],
+  "water": [
+   "water",
+   "sahaaya",
+   "email"
+  ],
+  "light": [
+   "sahaaya",
+   "email",
+   "share"
+  ],
+  "noise": [
+   "police",
+   "share"
+  ],
+  "traffic": [
+   "trafficWa",
+   "trafficX",
+   "share"
+  ],
+  "footpath": [
+   "sahaaya",
+   "email",
+   "share"
+  ],
+  "tree": [
+   "sahaaya",
+   "email",
+   "share"
+  ],
+  "other": [
+   "sahaaya",
+   "wasteWa",
+   "email"
+  ]
+ },
+ "boundaries": {
+  "wards": "mumbai/wards.geojson",
+  "acs": "mumbai/acs.geojson",
+  "lookup": "Find the ward office area containing the point (ward_no is the ward code, e.g. K-West) and the constituency from acs.geojson. Areas marked approx (K-East/K-North, P-North/P-East) were split using constituency lines, so the email also copies the neighbouring ward office."
+ },
+ "corporations": [
+  {
+   "id": "bmc",
+   "name": "Brihanmumbai Municipal Corporation",
+   "short": "BMC",
+   "website": "https://www.mcgm.gov.in/",
+   "helpline": [
+    "1916"
+   ],
+   "address": "Mahapalika Marg, Fort, Mumbai 400001",
+   "whatsapp": "918999228999",
+   "whatsappNote": "MyBMC Assist chatbot: complaint registration and tracking, 24x7.",
+   "x": "mybmc",
+   "instagram": {
+    "handle": "mybmc",
+    "status": "unverified",
+    "evidence": "BMC uses @mybmc on X; Instagram handle not checked (an index lists my_bmc).",
+    "checked": "2026-12-16"
+   },
+   "officers": [
+    {
+     "role": "Commissioner",
+     "name": "Ashwini Bhide, IAS",
+     "email": "mc@mcgm.gov.in"
+    },
+    {
+     "role": "Additional Commissioner (City)",
+     "name": "Dr. Ashwini Joshi",
+     "email": "amc.city@mcgm.gov.in"
+    },
+    {
+     "role": "Additional Commissioner (Western Suburbs)",
+     "name": "Dr. Vipin Sharma",
+     "email": "amc.ws@mcgm.gov.in"
+    },
+    {
+     "role": "Additional Commissioner (Eastern Suburbs)",
+     "name": "Dr. Avinash Dhakne",
+     "email": "amc.es@mcgm.gov.in"
+    },
+    {
+     "role": "Additional Commissioner (Projects)",
+     "name": "Abhijit Bangar",
+     "email": "amc.projects@mcgm.gov.in"
+    }
+   ],
+   "zones": [
+    {
+     "zone": 1,
+     "name": "1",
+     "office": "Byculla",
+     "deputyCommissioner": {
+      "name": "Chanda Jadhav",
+      "email": "dmc.z1@mcgm.gov.in"
+     },
+     "wards": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ]
+    },
+    {
+     "zone": 2,
+     "name": "2",
+     "office": "Parel",
+     "deputyCommissioner": {
+      "name": "Prashant Sapkale",
+      "email": "dmc.z2@mcgm.gov.in"
+     },
+     "wards": [
+      "F-South",
+      "F-North",
+      "G-South",
+      "G-North"
+     ]
+    },
+    {
+     "zone": 3,
+     "name": "3",
+     "office": "K-East ward office, Andheri East",
+     "deputyCommissioner": {
+      "name": "Vishwas Mote",
+      "email": "dmc.z3@mcgm.gov.in"
+     },
+     "wards": [
+      "H-East",
+      "H-West",
+      "K-East",
+      "K-North"
+     ]
+    },
+    {
+     "zone": 4,
+     "name": "4",
+     "office": "K-West ward office, Andheri West",
+     "deputyCommissioner": {
+      "name": "Bhagyashree Kapase",
+      "email": "dmcz4@mcgm.gov.in"
+     },
+     "wards": [
+      "K-West",
+      "P-South",
+      "P-North",
+      "P-East"
+     ]
+    },
+    {
+     "zone": 5,
+     "name": "5",
+     "office": "M-West ward office, Chembur",
+     "deputyCommissioner": {
+      "name": "Sandhya Nandedkar",
+      "email": "dmc.z5@mcgm.gov.in"
+     },
+     "wards": [
+      "L",
+      "M-East",
+      "M-West"
+     ]
+    },
+    {
+     "zone": 6,
+     "name": "6",
+     "office": "N ward office, Ghatkopar East",
+     "deputyCommissioner": {
+      "name": "Santoshkumar Dhonde",
+      "email": "dmc.z6@mcgm.gov.in"
+     },
+     "wards": [
+      "N",
+      "S",
+      "T"
+     ]
+    },
+    {
+     "zone": 7,
+     "name": "7",
+     "office": "R-South ward office, Kandivali West",
+     "deputyCommissioner": {
+      "name": "Manish Valanju",
+      "email": "dmc.z7@mcgm.gov.in"
+     },
+     "wards": [
+      "R-South",
+      "R-Central",
+      "R-North"
+     ]
+    }
+   ],
+   "zonesNote": "Deputy commissioners and their offices are from the 2026 diary. Which wards sit in which zone is inferred from those offices and older descriptions, not confirmed.",
+   "wards": [
+    {
+     "ward": "A",
+     "office": "Fort",
+     "assistantCommissioner": {
+      "name": "Gajanan Bellale",
+      "email": "ac.a@mcgm.gov.in"
+     },
+     "zone": 1
+    },
+    {
+     "ward": "B",
+     "office": "Sandhurst Road, Dongri",
+     "assistantCommissioner": {
+      "name": "Jitendra Ghorade",
+      "email": "ac.b@mcgm.gov.in"
+     },
+     "zone": 1
+    },
+    {
+     "ward": "C",
+     "office": "Marine Lines East",
+     "assistantCommissioner": {
+      "name": "Alka Sasane (additional charge)",
+      "email": "ac.c@mcgm.gov.in"
+     },
+     "zone": 1
+    },
+    {
+     "ward": "D",
+     "office": "Grant Road West",
+     "assistantCommissioner": {
+      "name": "Santosh Salunke",
+      "email": "ac.d@mcgm.gov.in"
+     },
+     "zone": 1
+    },
+    {
+     "ward": "E",
+     "office": "Byculla",
+     "assistantCommissioner": {
+      "name": "Anand Kankal",
+      "email": "ac.e@mcgm.gov.in"
+     },
+     "zone": 1
+    },
+    {
+     "ward": "F-South",
+     "office": "Parel",
+     "assistantCommissioner": {
+      "name": "Vrushali Ingule",
+      "email": "ac.fs@mcgm.gov.in"
+     },
+     "zone": 2
+    },
+    {
+     "ward": "F-North",
+     "office": "Matunga East",
+     "assistantCommissioner": {
+      "name": "Arun Kshirsagar",
+      "email": "ac.fn@mcgm.gov.in"
+     },
+     "zone": 2
+    },
+    {
+     "ward": "G-South",
+     "office": "Prabhadevi",
+     "assistantCommissioner": {
+      "name": "Swapnaja Kshirsagar",
+      "email": "ac.gs@mcgm.gov.in"
+     },
+     "zone": 2
+    },
+    {
+     "ward": "G-North",
+     "office": "Dadar West",
+     "assistantCommissioner": {
+      "name": "Yogesh Desai",
+      "email": "ac.gn@mcgm.gov.in"
+     },
+     "zone": 2
+    },
+    {
+     "ward": "H-East",
+     "office": "Santacruz East",
+     "assistantCommissioner": {
+      "name": "Mrudula Ande",
+      "email": "ac.heast@mcgm.gov.in"
+     },
+     "zone": 3
+    },
+    {
+     "ward": "H-West",
+     "office": "Khar West",
+     "assistantCommissioner": {
+      "name": "Dinesh Pallewad",
+      "email": "ac.hw@mcgm.gov.in"
+     },
+     "zone": 3
+    },
+    {
+     "ward": "K-East",
+     "office": "Andheri East",
+     "assistantCommissioner": {
+      "name": "Nitin Shukla",
+      "email": "ac.ke@mcgm.gov.in"
+     },
+     "zone": 3
+    },
+    {
+     "ward": "K-West",
+     "office": "Andheri West",
+     "assistantCommissioner": {
+      "name": "Chakrapani Alle",
+      "email": "ac.kw@mcgm.gov.in"
+     },
+     "zone": 4
+    },
+    {
+     "ward": "K-North",
+     "office": "Jogeshwari East",
+     "assistantCommissioner": {
+      "name": "Mahesh Patil",
+      "email": "ac.kn@mcgm.gov.in"
+     },
+     "zone": 3,
+     "note": "Split from K-East (office opened Oct 2024)."
+    },
+    {
+     "ward": "L",
+     "office": "Kurla West",
+     "assistantCommissioner": {
+      "name": "Dhanaji Herlekar",
+      "email": "ac.l@mcgm.gov.in"
+     },
+     "zone": 5
+    },
+    {
+     "ward": "M-East",
+     "office": "Govandi",
+     "assistantCommissioner": {
+      "name": "Ujwal Ingole",
+      "email": "ac.meast@mcgm.gov.in"
+     },
+     "zone": 5
+    },
+    {
+     "ward": "M-West",
+     "office": "Chembur",
+     "assistantCommissioner": {
+      "name": "Shankar Bhosale",
+      "email": "ac.mw@mcgm.gov.in"
+     },
+     "zone": 5
+    },
+    {
+     "ward": "N",
+     "office": "Ghatkopar East",
+     "assistantCommissioner": {
+      "name": "Maruti Pawar",
+      "email": "ac.n@mcgm.gov.in"
+     },
+     "zone": 6
+    },
+    {
+     "ward": "P-South",
+     "office": "Goregaon West",
+     "assistantCommissioner": {
+      "name": "Aniruddha Kulkarni",
+      "email": "ac.ps@mcgm.gov.in"
+     },
+     "zone": 4
+    },
+    {
+     "ward": "P-North",
+     "office": "Malad West",
+     "assistantCommissioner": {
+      "name": "Kundan Walvi",
+      "email": "ac.pn@mcgm.gov.in"
+     },
+     "zone": 4
+    },
+    {
+     "ward": "P-East",
+     "office": "Malad East",
+     "assistantCommissioner": {
+      "name": "Rupali Sarmalkar",
+      "email": "ac.pn@mcgm.gov.in",
+      "note": "The 2026 diary prints ac.pn@ for P-East too (shared with P-North, or a typo). Ask BMC for the right address."
+     },
+     "zone": 4,
+     "note": "Split from P-North (office opened Oct 2023): Malad East, Kurar, Dindoshi."
+    },
+    {
+     "ward": "R-South",
+     "office": "Kandivali West",
+     "assistantCommissioner": {
+      "name": "Arti Golekar",
+      "email": "ac.rs@mcgm.gov.in"
+     },
+     "zone": 7
+    },
+    {
+     "ward": "R-Central",
+     "office": "Borivali West",
+     "assistantCommissioner": {
+      "name": "Praful Tambe",
+      "email": "ac.rc@mcgm.gov.in"
+     },
+     "zone": 7
+    },
+    {
+     "ward": "R-North",
+     "office": "Dahisar West",
+     "assistantCommissioner": {
+      "name": "Rohit Trivedi (additional charge)",
+      "email": "ac.rn@mcgm.gov.in"
+     },
+     "zone": 7
+    },
+    {
+     "ward": "S",
+     "office": "Bhandup West",
+     "assistantCommissioner": {
+      "name": "Samrin Sayyed",
+      "email": "ac.s@mcgm.gov.in"
+     },
+     "zone": 6
+    },
+    {
+     "ward": "T",
+     "office": "Mulund West",
+     "assistantCommissioner": {
+      "name": "Yogita Kolhe",
+      "email": "ac.t@mcgm.gov.in"
+     },
+     "zone": 6
+    }
+   ],
+   "mayor": {
+    "name": "Ritu Tawde",
+    "party": "BJP",
+    "since": "2026-02-07"
+   },
+   "sources": [
+    {
+     "url": "https://www.mcgm.gov.in/irj/go/km/docs/documents/Ebook/BMC_English%20Diary_2026.pdf",
+     "checked": "2026-12-16",
+     "note": "BMC Civic Diary 2026 (official): commissioner, additional and deputy commissioners, 26 ward assistant commissioners with emails"
+    },
+    {
+     "url": "https://portal.mcgm.gov.in/irj/go/km/docs/documents/HomePage%20Data/CFC/Address%20and%20E-mail%20ID's%20of%20Ward%20Assistant%20Commissioner%20&%20CFC(Modified%20File).pdf",
+     "checked": "2026-12-16",
+     "note": "Official list of ward office addresses and assistant commissioner emails (24 wards, before K-North and P-East)"
+    },
+    {
+     "url": "https://citizenmatters.in/bmc-complaints-marg-app-rti-mumbai/",
+     "checked": "2026-12-16",
+     "note": "MARG app, MyBMC Assist WhatsApp 89992 28999, helpline 1916, sewerage 93245 00600 (11 Dec 2026)"
+    },
+    {
+     "url": "https://portal.mcgm.gov.in/irj/go/km/docs/documents/Director%20IT/New%20Initiatives/MyBMC%20WhatsApp%20Chatbot.pdf",
+     "checked": "2026-12-16",
+     "note": "Official: WhatsApp chatbot +91 89992 28999, 24x7"
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Brihanmumbai_Municipal_Corporation",
+     "checked": "2026-12-16",
+     "note": "Mayor, commissioner since 31 Mar 2026"
+    }
+   ],
+   "checked": "2026-12-16"
+  }
+ ],
+ "agencies": {
+  "bmcWater": {
+   "name": "BMC Hydraulic Engineering (water) and Sewerage",
+   "handles": [
+    "water"
+   ],
+   "helpline": "1916",
+   "sewerHelpline": "9324500600",
+   "complaintPage": "https://marg.mcgm.gov.in/",
+   "sources": [
+    {
+     "url": "https://citizenmatters.in/bmc-complaints-marg-app-rti-mumbai/",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  "trafficPolice": {
+   "name": "Mumbai Traffic Police",
+   "handles": [
+    "traffic"
+   ],
+   "whatsapp": "918454999999",
+   "x": "MTPHereToHelp",
+   "emergency": "100",
+   "instagram": null,
+   "status": "likely",
+   "note": "Long-standing traffic helpline and WhatsApp 84549 99999; not re-checked on the official site.",
+   "sources": [
+    {
+     "url": "https://ackodrive.com/traffic-rules/mumbai-traffic-police-and-their-digital-presence/",
+     "checked": "2026-12-16",
+     "note": "Helpline 84-54-999-999"
+    }
+   ],
+   "checked": "2026-12-16"
+  },
+  "cityPolice": {
+   "name": "Mumbai Police",
+   "handles": [
+    "noise"
+   ],
+   "emergency": "100",
+   "instagram": {
+    "handle": "mumbaipolice",
+    "status": "likely",
+    "evidence": "Bio 'Official account of Mumbai Police', about 1M followers (third-party index)",
+    "checked": "2026-12-16"
+   },
+   "sources": [
+    {
+     "url": "https://qoruz.com/mumbaipolice_1/instagram",
+     "checked": "2026-12-16"
+    }
+   ],
+   "checked": "2026-12-16"
+  }
+ },
+ "mlas": [
+  {
+   "no": 152,
+   "name": "Borivali",
+   "reserved": null,
+   "mla": "Sanjay Upadhyay",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 153,
+   "name": "Dahisar",
+   "reserved": null,
+   "mla": "Manisha Chaudhary",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 154,
+   "name": "Magathane",
+   "reserved": null,
+   "mla": "Prakash Surve",
+   "party": "Shiv Sena",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 155,
+   "name": "Mulund",
+   "reserved": null,
+   "mla": "Mihir Kotecha",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 156,
+   "name": "Vikhroli",
+   "reserved": null,
+   "mla": "Sunil Raut",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 157,
+   "name": "Bhandup West",
+   "reserved": null,
+   "mla": "Ashok Patil",
+   "party": "Shiv Sena",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 158,
+   "name": "Jogeshwari East",
+   "reserved": null,
+   "mla": "Anant Nar",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 159,
+   "name": "Dindoshi",
+   "reserved": null,
+   "mla": "Sunil Prabhu",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 160,
+   "name": "Kandivali East",
+   "reserved": null,
+   "mla": "Atul Bhatkhalkar",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 161,
+   "name": "Charkop",
+   "reserved": null,
+   "mla": "Yogesh Sagar",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 162,
+   "name": "Malad West",
+   "reserved": null,
+   "mla": "Aslam Shaikh",
+   "party": "INC",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 163,
+   "name": "Goregaon",
+   "reserved": null,
+   "mla": "Vidya Thakur",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 164,
+   "name": "Versova",
+   "reserved": null,
+   "mla": "Haroon Rashid Khan",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 165,
+   "name": "Andheri West",
+   "reserved": null,
+   "mla": "Ameet Satam",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 166,
+   "name": "Andheri East",
+   "reserved": null,
+   "mla": "Murji Patel",
+   "party": "Shiv Sena",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 167,
+   "name": "Vile Parle",
+   "reserved": null,
+   "mla": "Parag Alavani",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 168,
+   "name": "Chandivali",
+   "reserved": null,
+   "mla": "Dilip Lande",
+   "party": "Shiv Sena",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 169,
+   "name": "Ghatkopar West",
+   "reserved": null,
+   "mla": "Ram Kadam",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 170,
+   "name": "Ghatkopar East",
+   "reserved": null,
+   "mla": "Parag Shah",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 171,
+   "name": "Mankhurd Shivaji Nagar",
+   "reserved": null,
+   "mla": "Abu Asim Azmi",
+   "party": "Samajwadi Party",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 172,
+   "name": "Anushakti Nagar",
+   "reserved": null,
+   "mla": "Sana Malik",
+   "party": "NCP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 173,
+   "name": "Chembur",
+   "reserved": null,
+   "mla": "Tukaram Kate",
+   "party": "Shiv Sena",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 174,
+   "name": "Kurla",
+   "reserved": "SC",
+   "mla": "Mangesh Kudalkar",
+   "party": "Shiv Sena",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 175,
+   "name": "Kalina",
+   "reserved": null,
+   "mla": "Sanjay Potnis",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 176,
+   "name": "Vandre East",
+   "reserved": null,
+   "mla": "Varun Sardesai",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 177,
+   "name": "Vandre West",
+   "reserved": null,
+   "mla": "Ashish Shelar",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 178,
+   "name": "Dharavi",
+   "reserved": "SC",
+   "mla": "Jyoti Gaikwad",
+   "party": "INC",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 179,
+   "name": "Sion Koliwada",
+   "reserved": null,
+   "mla": "R. Tamil Selvan",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 180,
+   "name": "Wadala",
+   "reserved": null,
+   "mla": "Kalidas Kolambkar",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 181,
+   "name": "Mahim",
+   "reserved": null,
+   "mla": "Mahesh Sawant",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 182,
+   "name": "Worli",
+   "reserved": null,
+   "mla": "Aaditya Thackeray",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 183,
+   "name": "Shivadi",
+   "reserved": null,
+   "mla": "Ajay Choudhari",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 184,
+   "name": "Byculla",
+   "reserved": null,
+   "mla": "Manoj Jamsutkar",
+   "party": "Shiv Sena (UBT)",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 185,
+   "name": "Malabar Hill",
+   "reserved": null,
+   "mla": "Mangal Prabhat Lodha",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 186,
+   "name": "Mumbadevi",
+   "reserved": null,
+   "mla": "Amin Patel",
+   "party": "INC",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  },
+  {
+   "no": 187,
+   "name": "Colaba",
+   "reserved": null,
+   "mla": "Rahul Narwekar",
+   "party": "BJP",
+   "corporations": [
+    "bmc"
+   ],
+   "instagram": null,
+   "checked": "2026-12-16"
+  }
+ ],
+ "mlaSources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/15th_Maharashtra_Legislative_Assembly",
+   "checked": "2026-12-16",
+   "note": "MLA names and parties (Nov 2024 election)"
+  }
+ ],
+ "corporators": {
+  "status": "elected",
+  "note": "227 corporators elected 15-16 Jan 2026. Not added yet: the 2026 electoral ward map is not available as GeoJSON, so a location cannot be matched to a corporator.",
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/2026_Brihanmumbai_Municipal_Corporation_election",
+    "checked": "2026-12-16"
+   }
+  ]
+ },
+ "text": {
+  "en": {
+   "pilot": "Mumbai (beta)",
+   "areaPh": "e.g. S. V. Road, Bandra West",
+   "landPh": "e.g. opposite Bandra station",
+   "st_emailP": "Opens your email app addressed to your BMC ward office's assistant commissioner, with the message filled in.",
+   "st_sahaaya": "Register on MyBMC MARG",
+   "st_sahaayaP": "Copy the text, open MyBMC MARG (app or website), paste it into a new complaint and upload your photos. You can also call 1916.",
+   "st_wasteWa": "Send to the BMC WhatsApp chatbot",
+   "st_wasteWaP": "Opens a chat with MyBMC Assist, 89992 28999, with the message ready. It is a chatbot, so the message starts with Hi.",
+   "st_water": "Complain to BMC water and sewerage",
+   "st_waterP": "Copy the text and file it on MyBMC MARG, or call 1916 (water) or 93245 00600 (sewers and open manholes).",
+   "st_trafficWaP": "Opens a chat with Mumbai Traffic Police, 84549 99999, with the message ready.",
+   "st_trafficX": "Tag Mumbai Traffic Police on X",
+   "st_trafficXP": "Opens X with a post addressed to @MTPHereToHelp. Add your photos before posting.",
+   "st_policeP": "For noise at night or a traffic danger, call 100 and give the location below.",
+   "call": "Call 100",
+   "foot": "Beta. Mumbai contacts from BMC's 2026 directory and other sources, checked 16 Dec 2026; some are still being verified."
+  },
+  "mr": {
+   "pilot": "मुंबई (बीटा)",
+   "areaPh": "उदा. एस. व्ही. रोड, वांद्रे पश्चिम",
+   "landPh": "उदा. वांद्रे स्टेशनसमोर",
+   "st_emailP": "तुमच्या BMC विभाग कार्यालयाच्या सहाय्यक आयुक्तांचा पत्ता आणि भरलेला संदेश असलेले ईमेल उघडते.",
+   "st_sahaaya": "MyBMC MARG वर नोंद करा",
+   "st_sahaayaP": "मजकूर कॉपी करा, MyBMC MARG (ॲप किंवा वेबसाइट) उघडा, नवीन तक्रारीत पेस्ट करा आणि फोटो अपलोड करा. तुम्ही 1916 वरही कॉल करू शकता.",
+   "st_wasteWa": "BMC व्हॉट्सॲप चॅटबॉटला पाठवा",
+   "st_wasteWaP": "MyBMC Assist, 89992 28999 सोबत तयार संदेशासह चॅट उघडते. हा चॅटबॉट आहे, म्हणून संदेश Hi ने सुरू होतो.",
+   "st_water": "BMC पाणी व मलनिःसारण विभागाकडे तक्रार करा",
+   "st_waterP": "मजकूर कॉपी करून MyBMC MARG वर तक्रार नोंदवा, किंवा 1916 (पाणी) किंवा 93245 00600 (गटार, उघडी मॅनहोल) वर कॉल करा.",
+   "st_trafficWaP": "मुंबई वाहतूक पोलीस, 84549 99999 सोबत तयार संदेशासह चॅट उघडते.",
+   "st_trafficX": "X वर मुंबई वाहतूक पोलिसांना टॅग करा",
+   "st_trafficXP": "@MTPHereToHelp ला उद्देशून पोस्टसह X उघडते. पोस्ट करण्यापूर्वी फोटो जोडा.",
+   "st_policeP": "रात्रीचा आवाज किंवा वाहतुकीचा धोका असल्यास 100 वर कॉल करा आणि खालील ठिकाण सांगा.",
+   "call": "100 वर कॉल करा",
+   "foot": "बीटा. मुंबईचे संपर्क BMC च्या 2026 निर्देशिकेतून व इतर स्रोतांतून, 16 डिसेंबर 2026 रोजी तपासले; काही अजून तपासले जात आहेत."
+  },
+  "hi": {
+   "pilot": "मुंबई (बीटा)",
+   "areaPh": "जैसे: एस. वी. रोड, बांद्रा वेस्ट",
+   "landPh": "जैसे: बांद्रा स्टेशन के सामने",
+   "st_emailP": "आपके BMC वार्ड ऑफ़िस के सहायक आयुक्त के पते और भरे हुए संदेश के साथ आपका ईमेल ऐप खुलता है.",
+   "st_sahaaya": "MyBMC MARG पर दर्ज करें",
+   "st_sahaayaP": "टेक्स्ट कॉपी करें, MyBMC MARG (ऐप या वेबसाइट) खोलें, नई शिकायत में पेस्ट करें और तस्वीरें अपलोड करें. आप 1916 पर भी कॉल कर सकते हैं.",
+   "st_wasteWa": "BMC व्हाट्सऐप चैटबॉट पर भेजें",
+   "st_wasteWaP": "MyBMC Assist, 89992 28999 के साथ तैयार संदेश वाली चैट खुलती है. यह चैटबॉट है, इसलिए संदेश Hi से शुरू होता है.",
+   "st_water": "BMC पानी और सीवर विभाग से शिकायत करें",
+   "st_waterP": "टेक्स्ट कॉपी करके MyBMC MARG पर शिकायत करें, या 1916 (पानी) या 93245 00600 (सीवर, खुले मैनहोल) पर कॉल करें.",
+   "st_trafficWaP": "मुंबई ट्रैफ़िक पुलिस, 84549 99999 के साथ तैयार संदेश वाली चैट खुलती है.",
+   "st_trafficX": "X पर मुंबई ट्रैफ़िक पुलिस को टैग करें",
+   "st_trafficXP": "@MTPHereToHelp को संबोधित पोस्ट के साथ X खुलता है. पोस्ट करने से पहले तस्वीरें जोड़ें.",
+   "st_policeP": "रात के शोर या ट्रैफ़िक खतरे के लिए 100 पर कॉल करें और नीचे दी लोकेशन बताएँ.",
+   "call": "100 पर कॉल करें",
+   "foot": "बीटा. मुंबई के संपर्क BMC की 2026 निर्देशिका और अन्य स्रोतों से, 16 दिसंबर 2026 को जाँचे गए; कुछ की जाँच अभी जारी है."
+  }
+ },
+ "notFound": [
+  "2026 electoral ward map (227 wards) as GeoJSON, needed to match a location to its corporator.",
+  "Which wards belong to each of the 7 zones: inferred, not confirmed.",
+  "P-East assistant commissioner email (the diary repeats the P-North address).",
+  "Instagram handles for BMC, traffic police and MLAs: not checked yet, so only @mumbaipolice is tagged."
+ ],
+ "changelog": [
+  {
+   "date": "2026-12-16",
+   "what": "First Mumbai dataset: BMC commissioner, additional and deputy commissioners, 26 ward offices with emails, MARG app, WhatsApp chatbot, traffic police, 36 constituencies with MLAs, ward office and constituency boundaries.",
+   "source": "BMC Civic Diary 2026 and other sources listed in each entry"
+  }
+ ]
+}
