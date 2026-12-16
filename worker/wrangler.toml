@@ -27,6 +27,8 @@ CLAUDE_MODEL = "claude-haiku-5-5"
 # Instagram: "true" publishes straight away; anything else queues posts for review at /admin
 AUTO_PUBLISH = "false"
 IG_API = "https://graph.instagram.com/v26.0"
+FB_API = "https://graph.facebook.com/v26.0"
+IG_USER_ID = "17841431861285232" # @awaaz_india_2026 (public id, not a secret)
 
 # Secrets, set in the Cloudflare dashboard (Settings -> Variables and Secrets) or with:
 #   npx wrangler secret put ANTHROPIC_API_KEY

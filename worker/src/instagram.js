@@ -9,12 +9,30 @@ const b64ToBytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
 export async function igToken(env) {
-  return (await env.STORE.get('ig_token')) || env.IG_TOKEN;
+  const raw = (await env.STORE.get('ig_token')) || env.IG_TOKEN || '';
+  // Tolerate copy-paste noise: whitespace, quotes, a "Bearer " prefix.
+  return raw.trim().replace(/^["']|["']$/g, '').replace(/^Bearer\s+/i, '').trim();
+}
+
+// Instagram Login tokens (start with "IG") use graph.instagram.com. Tokens from
+// Meta's Unified login / Facebook login are Facebook tokens and use graph.facebook.com.
+const isIgToken = t => /^IG/.test(t);
+const apiBase = (env, t) => isIgToken(t) ? env.IG_API : (env.FB_API || 'https://graph.facebook.com/v26.0');
+
+async function account(env) {
+  const t = await igToken(env);
+  if (isIgToken(t)) {
+    const me = await ig(env, '/me', { fields: 'user_id,username' }, 'GET');
+    return { uid: me.user_id || me.id, username: me.username };
+  }
+  if (!env.IG_USER_ID) throw new Error('IG_USER_ID not set');
+  const a = await ig(env, '/' + env.IG_USER_ID, { fields: 'username' }, 'GET');
+  return { uid: env.IG_USER_ID, username: a.username };
 }
 
 async function ig(env, path, params, method = 'POST') {
   const token = await igToken(env);
-  const url = new URL(env.IG_API + path);
+  const url = new URL(apiBase(env, token) + path);
   const body = new URLSearchParams({ ...params, access_token: token });
   const r = method === 'GET'
     ? await fetch(url + '?' + body)
@@ -26,8 +44,9 @@ async function ig(env, path, params, method = 'POST') {
 
 // Used by /health?deep=1: proves the token works without publishing anything.
 export async function igWhoami(env) {
-  try { const j = await ig(env, '/me', { fields: 'user_id,username' }, 'GET'); return { ok: true, username: j.username }; }
-  catch (e) { return { ok: false, error: e.message }; }
+  const kind = isIgToken(await igToken(env)) ? 'instagram' : 'facebook';
+  try { const a = await account(env); return { ok: true, kind, username: a.username }; }
+  catch (e) { return { ok: false, kind, error: e.message }; }
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -42,8 +61,7 @@ async function waitReady(env, id) {
 }
 
 export async function publish(env, origin, sub) {
-  const me = await ig(env, '/me', { fields: 'user_id,username' }, 'GET');
-  const uid = me.user_id || me.id;
+  const { uid } = await account(env);
   const urls = Array.from({ length: sub.n }, (_, i) => `${origin}/img/${sub.id}/${i}.jpg`);
   let creation;
   if (urls.length === 1) {
@@ -85,7 +103,7 @@ export async function image(env, key) {
 // Weekly cron: long-lived tokens last 60 days; refreshing resets the clock.
 export async function refreshToken(env) {
   const token = await igToken(env);
-  if (!token) return;
+  if (!token || !isIgToken(token)) return; // Facebook system-user tokens don't expire
   const r = await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${encodeURIComponent(token)}`);
   const j = await r.json().catch(() => ({}));
   if (j.access_token) await env.STORE.put('ig_token', j.access_token);
