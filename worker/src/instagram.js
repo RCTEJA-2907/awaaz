@@ -113,11 +113,20 @@ export async function refreshToken(env) {
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export async function admin(env, origin, request) {
   const url = new URL(request.url);
-  const key = url.searchParams.get('key') || '';
-  if (!env.ADMIN_KEY || key !== env.ADMIN_KEY) return new Response('Forbidden', { status: 403 });
+  const f = request.method === 'POST' ? await request.formData() : null;
+  // The key can come from the link (?key=) or from the sign-in form, which avoids
+  // problems with symbols like + & # in a typed URL. Whitespace from pasting is ignored.
+  const key = String(f?.get('key') || url.searchParams.get('key') || '').trim();
+  const want = String(env.ADMIN_KEY || '').trim();
+  if (!want || key !== want) {
+    const msg = key ? '<p class="err">That key does not match. Check for a missing or extra character.</p>' : '';
+    return new Response(`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awaaz review</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:420px;padding:32px 16px}input,button{font:inherit;padding:10px 14px;border-radius:10px;border:1px solid #ccc;width:100%;box-sizing:border-box;margin:6px 0}button{background:#ffd23f;border:0;cursor:pointer}.err{color:#c00}</style></head>
+<body><h1>Awaaz review</h1>${want ? '' : '<p class="err">ADMIN_KEY is not set on the Worker yet.</p>'}${msg}<form method="post" action="/admin"><label>Admin key<input type="password" name="key" autocomplete="current-password" autofocus></label><button>Open review page</button></form></body></html>`,
+      { status: want ? 401 : 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Frame-Options': 'DENY', 'Cache-Control': 'no-store' } });
+  }
   let note = '';
-  if (request.method === 'POST') {
-    const f = await request.formData();
+  if (f && f.get('id')) {
     const id = String(f.get('id') || ''), act = String(f.get('act') || '');
     const raw = await env.STORE.get('sub/' + id);
     if (raw) {
@@ -134,7 +143,7 @@ export async function admin(env, origin, request) {
   const card = s => `<section><div class="imgs">${Array.from({ length: s.n }, (_, i) => `<img src="/img/${esc(s.id)}/${i}.jpg" loading="lazy" alt="">`).join('')}</div>
     <p><b>${esc(s.status)}</b> · ${esc(new Date(s.ts).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }))}${s.permalink ? ` · <a href="${esc(s.permalink)}">view post</a>` : ''}${s.error ? ` · <span class="err">${esc(s.error)}</span>` : ''}</p>
     <pre>${esc(s.caption)}</pre>
-    ${s.status === 'pending' ? `<form method="post"><input type="hidden" name="id" value="${esc(s.id)}"><button name="act" value="approve">Approve and post</button> <button name="act" value="reject" class="no">Reject</button></form>` : ''}</section>`;
+    ${s.status === 'pending' ? `<form method="post" action="/admin"><input type="hidden" name="key" value="${esc(key)}"><input type="hidden" name="id" value="${esc(s.id)}"><button name="act" value="approve">Approve and post</button> <button name="act" value="reject" class="no">Reject</button></form>` : ''}</section>`;
   return new Response(`<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awaaz review</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;margin:0 auto;max-width:760px;padding:16px}section{border:1px solid #ddd;border-radius:12px;padding:12px;margin:12px 0}.imgs{display:flex;gap:6px;overflow-x:auto}.imgs img{height:160px;border-radius:8px}pre{white-space:pre-wrap;background:#f5f5f5;padding:8px;border-radius:8px}button{font:inherit;padding:10px 16px;border-radius:99px;border:0;background:#ffd23f;cursor:pointer}.no{background:#eee}.err{color:#c00}.note{background:#ffd23f;padding:8px 12px;border-radius:8px}</style></head>
 <body><h1>Awaaz review queue</h1>${note ? `<p class="note">${esc(note)}</p>` : ''}${subs.length ? subs.map(card).join('') : '<p>No reports in the last 3 days.</p>'}</body></html>`,
