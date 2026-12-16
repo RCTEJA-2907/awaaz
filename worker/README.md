@@ -13,7 +13,7 @@ Protection: only origins in `ALLOWED_ORIGINS` can call it, max 4 images per requ
 
 1. Cloudflare dashboard → Workers & Pages → Create → Import a repository → pick `awaaz`, set the root directory to `worker`.
 2. In the Worker's Settings → Variables and Secrets, add a **Secret** named `ANTHROPIC_API_KEY` (create the key at platform.claude.com → API keys). Set a monthly spend limit there too.
-3. Copy the Worker URL (`https://awaaz-api.<you>.workers.dev`) into `AI_API` in `web/index.html`.
+3. Copy the Worker URL (`https://awaaz.<you>.workers.dev`) into `AI_API` in `web/index.html`.
 
 Every push to `main` that touches `worker/` redeploys it. Check it with `GET /health` (`"ai": true` once the key is set).
 
