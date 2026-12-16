@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Awaaz</title>
-<meta name="claude:search" content="Awaaz is a minimal civic reporting website. It shows a feed of reported local problems such as potholes, garbage, noise and traffic, with photos, area and where each was filed, and lets anyone raise a new concern: add photos, confirm an AI-drafted complaint, file it from your own email, WhatsApp and grievance portal, then post it publicly. Clean white layout with black type and a yellow accent, in English, Kannada and Hindi.">
+<meta name="claude:search" content="Awaaz is a minimal civic reporting website. It shows a feed of reported local problems such as potholes, garbage, noise and traffic, with photos, area and where each was filed, and lets anyone raise a new concern: add photos, confirm an AI-drafted complaint, file it from your own email, WhatsApp and grievance portal, then post it publicly. You can take photos, record video or pick from the gallery. Clean white layout with black type and a yellow accent, in English, Kannada and Hindi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -93,8 +93,13 @@ footer .w{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;ali
 .x{min-height:40px;width:40px;padding:0;border:0;font-size:24px;background:none}
 .pb{padding:18px 18px 22px}
 .foot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
-.drop{border:2px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;display:block;font-weight:400;margin:0}
-.drop strong{display:block;font:800 22px/1.1 var(--hd);margin-bottom:6px}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.pick label{margin:0;border:1.5px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:15px;line-height:1.2}
+.pick label:first-child{background:var(--y);color:var(--yi);border-color:var(--y)}
+.pick label:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.pick svg{width:28px;height:28px}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs .vb{position:absolute;left:4px;bottom:4px;background:#000b;color:#fff;font-size:12px;padding:1px 7px;border-radius:99px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
 .thumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
@@ -197,7 +202,7 @@ s1h:'Add photos',s1p:'Take or upload pictures. If your phone saved the location,
 p1h:'Sent from you, not us',p1p:'Complaints go from your own email and phone, so officials see a real resident. We never send in your name.',p2h:'Free to use',p2p:'No sign-up, no fees. Your draft stays on your device until you send it.',p3h:'Every city next',p3p:'Starting with Bengaluru. Each new city gets its own officials, portals and languages.',foot:'Pilot preview. Official contacts are being verified before launch.',
 c_road:'Roads and potholes',c_waste:'Garbage',c_water:'Water and drains',c_light:'Streetlights',c_noise:'Noise',c_traffic:'Traffic',c_footpath:'Footpaths',c_tree:'Trees',c_other:'Something else',
 startH:'What needs fixing?',startP:'Start with a photo. Clear, close and wide shots work best.',
-photoH:'Add photos of the problem',drop:'Take or choose photos',dropP:'Up to 6 photos. One close-up and one wide shot help the most.',keep:'Keep these photos on your phone. You will attach them yourself to each message.',gps:'Location found in photo',nogps:'No location in these photos. You can type the area next.',
+photoH:'Add photos of the problem',drop:'Take or choose photos',dropP:'Add up to 10 photos or videos. One close-up and one wide shot help the most.',keep:'Keep these photos and videos on your phone. You will attach them yourself to each message.',gps:'Location found in photo',nogps:'No location in these photos. You can type the area next.',
 next:'Next',back:'Back',analyse:'Analyse photos',analysing:'Reading your photos and drafting the complaint…',aiOff:'AI drafting is not available here, so fill in the details below.',aiFail:'We could not draft it automatically. Fill in the details below.',
 confH:'Check the draft',cat:'Issue type',title:'Short title',stmt:'Problem statement',area:'Area or street',areaPh:'e.g. 80 Feet Road, Koramangala 4th Block',land:'Nearest landmark',landPh:'e.g. opposite Sony Signal',ac:'Assembly constituency',acNo:'Not sure',name:'Your name (goes in your messages)',namePh:'Optional',confirm:'Looks right, continue',
 chkH:'File your complaint',chkP:'Do each step from your own phone or email. Tell us when it is sent, or skip it.',sent:'Yes, I sent it',skip:'Skip',done:'Sent',skipped:'Skipped',copy:'Copy text',copied:'Copied',open:'Open',
@@ -216,7 +221,7 @@ s1h:'ಫೋಟೋ ಸೇರಿಸಿ',s1p:'ಫೋಟೋ ತೆಗೆಯಿರಿ
 p1h:'ನಿಮ್ಮಿಂದಲೇ ಕಳುಹಿಸಲಾಗುತ್ತದೆ',p1p:'ದೂರುಗಳು ನಿಮ್ಮ ಸ್ವಂತ ಇಮೇಲ್ ಮತ್ತು ಫೋನ್‌ನಿಂದ ಹೋಗುತ್ತವೆ, ಹಾಗಾಗಿ ಅಧಿಕಾರಿಗಳಿಗೆ ನಿಜವಾದ ನಿವಾಸಿ ಕಾಣುತ್ತಾರೆ. ನಾವು ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.',p2h:'ಉಚಿತ',p2p:'ನೋಂದಣಿ ಇಲ್ಲ, ಶುಲ್ಕ ಇಲ್ಲ. ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಕರಡು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.',p3h:'ಮುಂದೆ ಎಲ್ಲ ನಗರಗಳು',p3p:'ಬೆಂಗಳೂರಿನಿಂದ ಆರಂಭ. ಪ್ರತಿ ಹೊಸ ನಗರಕ್ಕೆ ಅದರದೇ ಅಧಿಕಾರಿಗಳು, ಪೋರ್ಟಲ್‌ಗಳು ಮತ್ತು ಭಾಷೆಗಳು.',foot:'ಪ್ರಾಯೋಗಿಕ ಮುನ್ನೋಟ. ಬಿಡುಗಡೆಗೆ ಮುನ್ನ ಅಧಿಕೃತ ಸಂಪರ್ಕಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.',
 c_road:'ರಸ್ತೆ ಮತ್ತು ಗುಂಡಿಗಳು',c_waste:'ಕಸ',c_water:'ನೀರು ಮತ್ತು ಚರಂಡಿ',c_light:'ಬೀದಿದೀಪ',c_noise:'ಶಬ್ದ',c_traffic:'ಸಂಚಾರ',c_footpath:'ಪಾದಚಾರಿ ಮಾರ್ಗ',c_tree:'ಮರಗಳು',c_other:'ಬೇರೆ ಏನಾದರೂ',
 startH:'ಏನು ಸರಿಪಡಿಸಬೇಕು?',startP:'ಒಂದು ಫೋಟೋದಿಂದ ಆರಂಭಿಸಿ. ಹತ್ತಿರದ ಮತ್ತು ದೂರದ ಸ್ಪಷ್ಟ ಫೋಟೋಗಳು ಉತ್ತಮ.',
-photoH:'ಸಮಸ್ಯೆಯ ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಿ',drop:'ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಆರಿಸಿ',dropP:'6 ಫೋಟೋಗಳವರೆಗೆ. ಒಂದು ಹತ್ತಿರದ ಮತ್ತು ಒಂದು ದೂರದ ಫೋಟೋ ಹೆಚ್ಚು ಸಹಾಯಕ.',keep:'ಈ ಫೋಟೋಗಳನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ಪ್ರತಿ ಸಂದೇಶಕ್ಕೂ ನೀವೇ ಅವುಗಳನ್ನು ಲಗತ್ತಿಸಬೇಕು.',gps:'ಫೋಟೋದಲ್ಲಿ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ',nogps:'ಈ ಫೋಟೋಗಳಲ್ಲಿ ಸ್ಥಳ ಇಲ್ಲ. ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಪ್ರದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು.',
+photoH:'ಸಮಸ್ಯೆಯ ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಿ',drop:'ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಆರಿಸಿ',dropP:'10 ಫೋಟೋ ಅಥವಾ ವಿಡಿಯೋಗಳವರೆಗೆ. ಒಂದು ಹತ್ತಿರದ ಮತ್ತು ಒಂದು ದೂರದ ಫೋಟೋ ಹೆಚ್ಚು ಸಹಾಯಕ.',keep:'ಈ ಫೋಟೋಗಳನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ಪ್ರತಿ ಸಂದೇಶಕ್ಕೂ ನೀವೇ ಅವುಗಳನ್ನು ಲಗತ್ತಿಸಬೇಕು.',gps:'ಫೋಟೋದಲ್ಲಿ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ',nogps:'ಈ ಫೋಟೋಗಳಲ್ಲಿ ಸ್ಥಳ ಇಲ್ಲ. ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಪ್ರದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು.',
 next:'ಮುಂದೆ',back:'ಹಿಂದೆ',analyse:'ಫೋಟೋ ವಿಶ್ಲೇಷಿಸಿ',analysing:'ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ಓದಿ ದೂರು ಬರೆಯಲಾಗುತ್ತಿದೆ…',aiOff:'ಇಲ್ಲಿ AI ಕರಡು ಲಭ್ಯವಿಲ್ಲ, ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ತುಂಬಿ.',aiFail:'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕರಡು ಮಾಡಲಾಗಲಿಲ್ಲ. ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ತುಂಬಿ.',
 confH:'ಕರಡನ್ನು ಪರಿಶೀಲಿಸಿ',cat:'ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ',title:'ಚಿಕ್ಕ ಶೀರ್ಷಿಕೆ',stmt:'ಸಮಸ್ಯೆಯ ವಿವರಣೆ',area:'ಪ್ರದೇಶ ಅಥವಾ ರಸ್ತೆ',areaPh:'ಉದಾ: 80 ಅಡಿ ರಸ್ತೆ, ಕೋರಮಂಗಲ 4ನೇ ಬ್ಲಾಕ್',land:'ಹತ್ತಿರದ ಹೆಗ್ಗುರುತು',landPh:'ಉದಾ: ಸೋನಿ ಸಿಗ್ನಲ್ ಎದುರು',ac:'ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ',acNo:'ಗೊತ್ತಿಲ್ಲ',name:'ನಿಮ್ಮ ಹೆಸರು (ನಿಮ್ಮ ಸಂದೇಶಗಳಲ್ಲಿ ಬರುತ್ತದೆ)',namePh:'ಐಚ್ಛಿಕ',confirm:'ಸರಿಯಾಗಿದೆ, ಮುಂದುವರಿಸಿ',
 chkH:'ನಿಮ್ಮ ದೂರು ಸಲ್ಲಿಸಿ',chkP:'ಪ್ರತಿ ಹಂತವನ್ನು ನಿಮ್ಮ ಫೋನ್ ಅಥವಾ ಇಮೇಲ್‌ನಿಂದ ಮಾಡಿ. ಕಳುಹಿಸಿದಾಗ ತಿಳಿಸಿ, ಅಥವಾ ಬಿಟ್ಟುಬಿಡಿ.',sent:'ಹೌದು, ಕಳುಹಿಸಿದೆ',skip:'ಬಿಟ್ಟುಬಿಡಿ',done:'ಕಳುಹಿಸಲಾಗಿದೆ',skipped:'ಬಿಡಲಾಗಿದೆ',copy:'ಪಠ್ಯ ನಕಲಿಸಿ',copied:'ನಕಲಿಸಲಾಗಿದೆ',open:'ತೆರೆಯಿರಿ',
@@ -235,7 +240,7 @@ s1h:'तस्वीरें जोड़ें',s1p:'तस्वीर ले
 p1h:'आपकी ओर से, हमारी नहीं',p1p:'शिकायतें आपके अपने ईमेल और फ़ोन से जाती हैं, ताकि अधिकारी एक असली निवासी को देखें. हम आपके नाम से कुछ नहीं भेजते.',p2h:'मुफ़्त',p2p:'कोई साइन-अप नहीं, कोई शुल्क नहीं. भेजने तक मसौदा आपके डिवाइस पर ही रहता है.',p3h:'आगे हर शहर',p3p:'बेंगलुरु से शुरुआत. हर नए शहर के अपने अधिकारी, पोर्टल और भाषाएँ.',foot:'पायलट पूर्वावलोकन. लॉन्च से पहले आधिकारिक संपर्कों की जाँच हो रही है.',
 c_road:'सड़कें और गड्ढे',c_waste:'कूड़ा',c_water:'पानी और नाली',c_light:'स्ट्रीटलाइट',c_noise:'शोर',c_traffic:'ट्रैफ़िक',c_footpath:'फ़ुटपाथ',c_tree:'पेड़',c_other:'कुछ और',
 startH:'क्या ठीक करना है?',startP:'एक तस्वीर से शुरू करें. पास से और दूर से साफ़ तस्वीरें सबसे अच्छी रहती हैं.',
-photoH:'समस्या की तस्वीरें जोड़ें',drop:'तस्वीर लें या चुनें',dropP:'6 तस्वीरों तक. एक पास की और एक दूर की तस्वीर सबसे ज़्यादा मदद करती है.',keep:'ये तस्वीरें अपने फ़ोन में रखें. हर संदेश में इन्हें आपको खुद जोड़ना होगा.',gps:'तस्वीर में लोकेशन मिली',nogps:'इन तस्वीरों में लोकेशन नहीं है. अगले चरण में इलाका टाइप कर सकते हैं.',
+photoH:'समस्या की तस्वीरें जोड़ें',drop:'तस्वीर लें या चुनें',dropP:'10 तस्वीरों या वीडियो तक. एक पास की और एक दूर की तस्वीर सबसे ज़्यादा मदद करती है.',keep:'ये तस्वीरें अपने फ़ोन में रखें. हर संदेश में इन्हें आपको खुद जोड़ना होगा.',gps:'तस्वीर में लोकेशन मिली',nogps:'इन तस्वीरों में लोकेशन नहीं है. अगले चरण में इलाका टाइप कर सकते हैं.',
 next:'आगे',back:'पीछे',analyse:'तस्वीरों का विश्लेषण करें',analysing:'आपकी तस्वीरें पढ़कर शिकायत लिखी जा रही है…',aiOff:'यहाँ AI मसौदा उपलब्ध नहीं है, नीचे विवरण भरें.',aiFail:'अपने आप मसौदा नहीं बन सका. नीचे विवरण भरें.',
 confH:'मसौदा जाँचें',cat:'समस्या का प्रकार',title:'छोटा शीर्षक',stmt:'समस्या का विवरण',area:'इलाका या सड़क',areaPh:'जैसे: 80 फ़ीट रोड, कोरमंगला 4th ब्लॉक',land:'नज़दीकी पहचान',landPh:'जैसे: सोनी सिग्नल के सामने',ac:'विधानसभा क्षेत्र',acNo:'पता नहीं',name:'आपका नाम (आपके संदेशों में जाएगा)',namePh:'वैकल्पिक',confirm:'सही है, आगे बढ़ें',
 chkH:'अपनी शिकायत भेजें',chkP:'हर कदम अपने फ़ोन या ईमेल से करें. भेजने पर बताएँ, या छोड़ दें.',sent:'हाँ, भेज दिया',skip:'छोड़ें',done:'भेजा गया',skipped:'छोड़ा गया',copy:'टेक्स्ट कॉपी करें',copied:'कॉपी हो गया',open:'खोलें',
@@ -253,9 +258,9 @@ msgDear:'महोदय/महोदया,',msgIntro:'मैं यहाँ �
 
 
 const X = {
-en:{h1x:'Problems on our streets, on record.',leadx:'Report a civic issue with photos. File it with officials from your own phone, then it goes public here and on Instagram.',issuesH:'Reported issues',all:'All',sampleNote:'Sample issues for this preview. Real reports appear here once people post.',empty:'No issues reported yet.',emptyP:'Be the first: raise a concern and it will show here.',howh:'How it works',t_total:'Issues reported',t_week:'This week',t_filed:'Complaints filed',t_areas:'Areas',ago_d:'d ago',ago_h:'h ago',ago_m:'m ago',now:'just now',noPhoto:'No photo',saveFail:'Could not save to the public list. Your complaint was still filed.',detail:'Issue',close:'Close'},
-kn:{h1x:'ನಮ್ಮ ಬೀದಿಗಳ ಸಮಸ್ಯೆಗಳು, ದಾಖಲೆಯಲ್ಲಿ.',leadx:'ಫೋಟೋಗಳೊಂದಿಗೆ ನಾಗರಿಕ ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ. ನಿಮ್ಮ ಫೋನ್‌ನಿಂದಲೇ ಅಧಿಕಾರಿಗಳಿಗೆ ಸಲ್ಲಿಸಿ, ನಂತರ ಅದು ಇಲ್ಲಿ ಮತ್ತು ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್‌ನಲ್ಲಿ ಸಾರ್ವಜನಿಕವಾಗುತ್ತದೆ.',issuesH:'ವರದಿಯಾದ ಸಮಸ್ಯೆಗಳು',all:'ಎಲ್ಲಾ',sampleNote:'ಈ ಮುನ್ನೋಟಕ್ಕಾಗಿ ಮಾದರಿ ಸಮಸ್ಯೆಗಳು. ಜನರು ಪೋಸ್ಟ್ ಮಾಡಿದಾಗ ನಿಜವಾದ ವರದಿಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.',empty:'ಇನ್ನೂ ಯಾವುದೇ ಸಮಸ್ಯೆ ವರದಿಯಾಗಿಲ್ಲ.',emptyP:'ಮೊದಲಿಗರಾಗಿ: ದೂರು ನೀಡಿ, ಅದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.',howh:'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',t_total:'ವರದಿಯಾದ ಸಮಸ್ಯೆಗಳು',t_week:'ಈ ವಾರ',t_filed:'ಸಲ್ಲಿಸಿದ ದೂರುಗಳು',t_areas:'ಪ್ರದೇಶಗಳು',ago_d:'ದಿನ ಹಿಂದೆ',ago_h:'ಗಂ. ಹಿಂದೆ',ago_m:'ನಿ. ಹಿಂದೆ',now:'ಈಗಷ್ಟೇ',noPhoto:'ಫೋಟೋ ಇಲ್ಲ',saveFail:'ಸಾರ್ವಜನಿಕ ಪಟ್ಟಿಗೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ದೂರು ಸಲ್ಲಿಕೆಯಾಗಿದೆ.',detail:'ಸಮಸ್ಯೆ',close:'ಮುಚ್ಚಿ'},
-hi:{h1x:'हमारी सड़कों की समस्याएँ, रिकॉर्ड पर.',leadx:'तस्वीरों के साथ नागरिक समस्या की रिपोर्ट करें. अपने फ़ोन से अधिकारियों को भेजें, फिर यह यहाँ और इंस्टाग्राम पर सार्वजनिक होती है.',issuesH:'दर्ज समस्याएँ',all:'सभी',sampleNote:'इस पूर्वावलोकन के लिए नमूना समस्याएँ. लोगों के पोस्ट करने पर असली रिपोर्टें यहाँ दिखेंगी.',empty:'अभी कोई समस्या दर्ज नहीं हुई.',emptyP:'पहले बनें: शिकायत दर्ज करें, वह यहाँ दिखेगी.',howh:'यह कैसे काम करता है',t_total:'दर्ज समस्याएँ',t_week:'इस हफ़्ते',t_filed:'भेजी गई शिकायतें',t_areas:'इलाके',ago_d:'दिन पहले',ago_h:'घं. पहले',ago_m:'मि. पहले',now:'अभी',noPhoto:'तस्वीर नहीं',saveFail:'सार्वजनिक सूची में सहेजा नहीं जा सका. आपकी शिकायत फिर भी भेजी गई.',detail:'समस्या',close:'बंद करें'}
+en:{takePhoto:'Take photo',recVideo:'Record video',gallery:'From gallery',addMore:'Tap Take photo again to add more shots.',video:'Video',h1x:'Problems on our streets, on record.',leadx:'Report a civic issue with photos. File it with officials from your own phone, then it goes public here and on Instagram.',issuesH:'Reported issues',all:'All',sampleNote:'Sample issues for this preview. Real reports appear here once people post.',empty:'No issues reported yet.',emptyP:'Be the first: raise a concern and it will show here.',howh:'How it works',t_total:'Issues reported',t_week:'This week',t_filed:'Complaints filed',t_areas:'Areas',ago_d:'d ago',ago_h:'h ago',ago_m:'m ago',now:'just now',noPhoto:'No photo',saveFail:'Could not save to the public list. Your complaint was still filed.',detail:'Issue',close:'Close'},
+kn:{takePhoto:'ಫೋಟೋ ತೆಗೆಯಿರಿ',recVideo:'ವಿಡಿಯೋ ಮಾಡಿ',gallery:'ಗ್ಯಾಲರಿಯಿಂದ',addMore:'ಇನ್ನಷ್ಟು ಫೋಟೋಗಳಿಗೆ ಮತ್ತೆ ಫೋಟೋ ತೆಗೆಯಿರಿ ಒತ್ತಿ.',video:'ವಿಡಿಯೋ',h1x:'ನಮ್ಮ ಬೀದಿಗಳ ಸಮಸ್ಯೆಗಳು, ದಾಖಲೆಯಲ್ಲಿ.',leadx:'ಫೋಟೋಗಳೊಂದಿಗೆ ನಾಗರಿಕ ಸಮಸ್ಯೆ ವರದಿ ಮಾಡಿ. ನಿಮ್ಮ ಫೋನ್‌ನಿಂದಲೇ ಅಧಿಕಾರಿಗಳಿಗೆ ಸಲ್ಲಿಸಿ, ನಂತರ ಅದು ಇಲ್ಲಿ ಮತ್ತು ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್‌ನಲ್ಲಿ ಸಾರ್ವಜನಿಕವಾಗುತ್ತದೆ.',issuesH:'ವರದಿಯಾದ ಸಮಸ್ಯೆಗಳು',all:'ಎಲ್ಲಾ',sampleNote:'ಈ ಮುನ್ನೋಟಕ್ಕಾಗಿ ಮಾದರಿ ಸಮಸ್ಯೆಗಳು. ಜನರು ಪೋಸ್ಟ್ ಮಾಡಿದಾಗ ನಿಜವಾದ ವರದಿಗಳು ಇಲ್ಲಿ ಕಾಣುತ್ತವೆ.',empty:'ಇನ್ನೂ ಯಾವುದೇ ಸಮಸ್ಯೆ ವರದಿಯಾಗಿಲ್ಲ.',emptyP:'ಮೊದಲಿಗರಾಗಿ: ದೂರು ನೀಡಿ, ಅದು ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.',howh:'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',t_total:'ವರದಿಯಾದ ಸಮಸ್ಯೆಗಳು',t_week:'ಈ ವಾರ',t_filed:'ಸಲ್ಲಿಸಿದ ದೂರುಗಳು',t_areas:'ಪ್ರದೇಶಗಳು',ago_d:'ದಿನ ಹಿಂದೆ',ago_h:'ಗಂ. ಹಿಂದೆ',ago_m:'ನಿ. ಹಿಂದೆ',now:'ಈಗಷ್ಟೇ',noPhoto:'ಫೋಟೋ ಇಲ್ಲ',saveFail:'ಸಾರ್ವಜನಿಕ ಪಟ್ಟಿಗೆ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ನಿಮ್ಮ ದೂರು ಸಲ್ಲಿಕೆಯಾಗಿದೆ.',detail:'ಸಮಸ್ಯೆ',close:'ಮುಚ್ಚಿ'},
+hi:{takePhoto:'फ़ोटो लें',recVideo:'वीडियो बनाएँ',gallery:'गैलरी से',addMore:'और तस्वीरों के लिए फिर से फ़ोटो लें दबाएँ.',video:'वीडियो',h1x:'हमारी सड़कों की समस्याएँ, रिकॉर्ड पर.',leadx:'तस्वीरों के साथ नागरिक समस्या की रिपोर्ट करें. अपने फ़ोन से अधिकारियों को भेजें, फिर यह यहाँ और इंस्टाग्राम पर सार्वजनिक होती है.',issuesH:'दर्ज समस्याएँ',all:'सभी',sampleNote:'इस पूर्वावलोकन के लिए नमूना समस्याएँ. लोगों के पोस्ट करने पर असली रिपोर्टें यहाँ दिखेंगी.',empty:'अभी कोई समस्या दर्ज नहीं हुई.',emptyP:'पहले बनें: शिकायत दर्ज करें, वह यहाँ दिखेगी.',howh:'यह कैसे काम करता है',t_total:'दर्ज समस्याएँ',t_week:'इस हफ़्ते',t_filed:'भेजी गई शिकायतें',t_areas:'इलाके',ago_d:'दिन पहले',ago_h:'घं. पहले',ago_m:'मि. पहले',now:'अभी',noPhoto:'तस्वीर नहीं',saveFail:'सार्वजनिक सूची में सहेजा नहीं जा सका. आपकी शिकायत फिर भी भेजी गई.',detail:'समस्या',close:'बंद करें'}
 };
 for (const l in X) Object.assign(T[l], X[l]);
 
@@ -358,7 +363,7 @@ async function analyse(){
 Return only JSON: {"category": one of ${JSON.stringify(CATS)}, "title": a factual title of at most 8 words, "statement": 2 to 3 plain sentences describing only what is visible, why it is a problem for residents (safety, health, access) and the fix requested, "area_guess": a street or area name ONLY if clearly readable on a sign in the photo, else ""}.
 Write title and statement in ${langName}. Do not invent details, names or numbers.${S.gps ? ` Photo GPS: ${S.gps.lat}, ${S.gps.lng}.` : ''}${S.draft.area ? ` Resident says the area is: ${S.draft.area}.` : ''}`;
     const opts = {modelTier:'quick'};
-    if (lim.images) opts.images = S.photos.slice(0, 4).map(p => p.blob);
+    if (lim.images) opts.images = S.photos.map(p => p.blob).filter(Boolean).slice(0, 4);
     const r = await sample.json(prompt, opts);
     if (r && CATS.includes(r.category)) S.draft.cat = r.category;
     if (r?.title) S.draft.title = String(r.title).slice(0, 120);
@@ -458,6 +463,21 @@ async function saveIssue(){
 function shrinkUrl(url, max){ return new Promise(res => { const img = new Image(); img.onload = () => { const k = Math.min(1, max/Math.max(img.width,img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img,0,0,c.width,c.height); res(c.toDataURL('image/jpeg', .6)); }; img.onerror = () => res(''); img.src = url; }); }
 
 /* ---------- flow ---------- */
+const MAXM = 10;
+function videoFrame(file){
+  return new Promise(res => {
+    const v = document.createElement('video'), url = URL.createObjectURL(file); let done = false;
+    const fin = r => { if (done) return; done = true; res(r); };
+    v.muted = true; v.playsInline = true; v.preload = 'auto';
+    v.onloadeddata = () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); };
+    v.onseeked = () => { const k = Math.min(1, 1024 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas');
+      c.width = Math.round(v.videoWidth*k) || 640; c.height = Math.round(v.videoHeight*k) || 480; c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob(b => fin({blob:b, url:c.toDataURL('image/jpeg', .85), video:true, vurl:url}), 'image/jpeg', .85); };
+    v.onerror = () => fin({blob:null, url:'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#222"/><path d="M1.6 1v1l.9-.5z" fill="#fff"/></svg>'), video:true, vurl:url});
+    setTimeout(() => fin({blob:null, url:'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#222"/><path d="M1.6 1v1l.9-.5z" fill="#fff"/></svg>'), video:true, vurl:url}), 8000);
+    v.src = url;
+  });
+}
 function openFlow(){ F.open = null; if (S.posted) reset(); $('#ov').classList.add('open'); document.body.classList.add('lock'); render(); $('#close').focus(); }
 function closeOv(){ $('#ov').classList.remove('open'); document.body.classList.remove('lock'); if (S.posted) reset(); }
 function reset(){ Object.assign(S, {step:1, photos:[], gps:null, draft:blank(), ai:'', done:{}, ig:{tag:false,handle:''}, posted:false, cur:0, saveErr:false}); }
@@ -469,12 +489,21 @@ function render(){
   const v = $('#view'), d = S.draft;
   if (S.step === 1){
     v.innerHTML = `<h2>${esc(t('photoH'))}</h2>
-      <label class="drop" for="f-photos"><strong>${esc(t('drop'))}</strong><span class="mute">${esc(t('dropP'))}</span></label>
-      <input id="f-photos" type="file" accept="image/*" multiple hidden>
-      <div class="thumbs">${S.photos.map((p,i) => `<div><img src="${p.url}" alt=""><button data-rm="${i}" aria-label="Remove">×</button></div>`).join('')}</div>
+      <p class="mute">${esc(t('dropP'))}</p>
+      <div class="pick">
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>${esc(t('takePhoto'))}<input id="f-cam" type="file" accept="image/*" capture="environment"></label>
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>${esc(t('recVideo'))}<input id="f-vid" type="file" accept="video/*" capture="environment"></label>
+        <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.5"/></svg>${esc(t('gallery'))}<input id="f-gal" type="file" accept="image/*,video/*" multiple></label>
+      </div>
+      ${S.photos.length && S.photos.length < MAXM ? `<p class="mute" style="margin:10px 0 0">${esc(t('addMore'))}</p>` : ''}
+      <div class="thumbs">${S.photos.map((p,i) => `<div><img src="${p.url}" alt="">${p.video ? `<span class="vb">${esc(t('video'))}</span>` : ''}<button data-rm="${i}" aria-label="Remove">×</button></div>`).join('')}</div>
       ${S.photos.length ? `<div class="note">${esc(S.gps ? t('gps') + ': ' + S.gps.lat + ', ' + S.gps.lng : t('nogps'))}</div><div class="note warn">${esc(t('keep'))}</div>` : ''}
       <div class="foot"><span></span><button class="blk" id="b-an" ${S.photos.length ? '' : 'disabled'}>${esc(t('analyse'))}</button></div>`;
-    $('#f-photos').onchange = async e => { for (const f of [...e.target.files].slice(0, 6 - S.photos.length)){ if (!S.gps) S.gps = await readGps(f); const s = await shrink(f); if (s) S.photos.push(s); } render(); };
+    const add = async e => { for (const f of [...e.target.files].slice(0, MAXM - S.photos.length)){
+        if (f.type.startsWith('video/')){ const s = await videoFrame(f); if (s) S.photos.push(s); }
+        else { if (!S.gps) S.gps = await readGps(f); const s = await shrink(f); if (s) S.photos.push(s); } }
+      e.target.value = ''; render(); };
+    ['#f-cam','#f-vid','#f-gal'].forEach(id => $(id).onchange = add);
     v.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.photos.splice(+b.dataset.rm, 1); if (!S.photos.length) S.gps = null; render(); });
     $('#b-an').onclick = analyse;
   }
