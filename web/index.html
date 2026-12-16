@@ -441,8 +441,31 @@ function geoSummary(){
   const bits = [d.ward ? `${t('ward')} ${wardLabel()}` : '', z ? `${t('zone')} ${z.name || d.ward?.zoneName || z.zone}` : '', c ? c.name : '', m ? `${t('mla')} ${m.mla} (${m.name})` : ''].filter(Boolean);
   return bits.length ? bits.join(' · ') : '';
 }
+/* Awaaz API (Cloudflare Worker, see worker/). Empty = not deployed yet. */
+const AI_API = '';
+const b64 = blob => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => res(''); r.readAsDataURL(blob); });
+const applyDraft = r => {
+  if (r && CATS.includes(r.category)) S.draft.cat = r.category;
+  if (r?.title) S.draft.title = String(r.title).slice(0, 120);
+  if (r?.statement) S.draft.stmt = String(r.statement).slice(0, 1200);
+  if (r?.area_guess && !S.draft.area) S.draft.area = String(r.area_guess).slice(0, 120);
+};
+async function draftAPI(){
+  if (!AI_API) return false;
+  try{
+    const imgs = (await Promise.all(S.photos.map(p => p.blob).filter(Boolean).slice(0, 4).map(async b => ({mime:'image/jpeg', data: await b64(b)})))).filter(i => i.data);
+    if (!imgs.length) return false;
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
+    const r = await fetch(AI_API.replace(/\/$/, '') + '/analyse', {method:'POST', headers:{'Content-Type':'application/json'}, signal:ctl.signal,
+      body: JSON.stringify({images:imgs, lang, gps:S.gps, area:S.draft.area, city:CITY.name.en})});
+    clearTimeout(tm);
+    if (!r.ok) return false;
+    applyDraft(await r.json()); S.ai = 'ok'; return true;
+  }catch(e){ return false; }
+}
 async function draftAI(){
-  const sample = await Promise.race([getSample(), new Promise(r => setTimeout(() => r(null), 15000))]);
+  if (await draftAPI()) return;
+  const sample = await Promise.race([getSample(), new Promise(r => setTimeout(() => r(null), AI_API ? 3000 : 15000))]);
   if (!sample){ S.ai = 'off'; return; }
   try{
     const lim = await sample.limits().catch(() => ({}));

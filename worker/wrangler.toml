@@ -1,0 +1,18 @@
+name = "awaaz-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Free per-IP throttle (Workers rate limiting binding)
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+simple = { limit = 8, period = 60 }
+
+[vars]
+# Comma-separated list of sites allowed to call the API
+ALLOWED_ORIGINS = "https://rcteja-2907.github.io,http://localhost:3000,http://localhost:8080"
+# Any Gemini model with image input; Flash-Lite is free-tier and fast
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# Secret, set in the Cloudflare dashboard or with: npx wrangler secret put GEMINI_API_KEY
+# GEMINI_API_KEY = never commit this
