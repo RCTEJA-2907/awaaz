@@ -25,4 +25,6 @@ Open `web/index.html` in a browser, or serve the folder: `npx serve web`.
 
 GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main` that touches `web/`. One-time setup: Settings → Pages → Source: GitHub Actions.
 
+Live at **https://raiseawaazindia.org** (domain on Cloudflare, DNS only: four A records on `@` to 185.199.108-111.153 and `www` CNAME to rcteja-2907.github.io; custom domain + Enforce HTTPS set in Settings → Pages). The Worker's `ALLOWED_ORIGINS` must list the domain.
+
 Secrets (AI keys, Instagram token) never go in this repo. They will live in a free serverless backend (planned: Cloudflare Workers) that the site calls.
