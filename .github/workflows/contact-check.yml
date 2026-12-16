@@ -1,0 +1,46 @@
+name: Weekly contact check
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'   # Mondays 09:00 IST
+  workflow_dispatch:
+  push:
+    paths: ['tools/check-contacts.mjs', 'data/cities/*/watch.json', '.github/workflows/contact-check.yml']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install browser
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+      - name: Check official pages
+        run: node tools/check-contacts.mjs bengaluru
+      - uses: actions/upload-artifact@v4
+        with:
+          name: contact-check
+          path: contact-check.*
+      - name: Open or update the tracking issue
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flagged=$(node -e "const r=require('./contact-check.json').results;console.log(r.filter(x=>x.status!=='ok').length)")
+          title="Contact check: official pages changed"
+          num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
+          if [ "$flagged" -gt 0 ]; then
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file contact-check.md
+            else gh issue create --title "$title" --body-file contact-check.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All watched pages match the data again."
+          fi
