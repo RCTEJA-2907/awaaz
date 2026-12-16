@@ -16,6 +16,7 @@ The top-level keys `name`, `sahaaya`, `wasteWa`, `trafficX`, `police`, `igPage` 
 - Every entry has a `checked` date. When you re-verify a value, bump the date. When a value changes, also add a `changelog` entry.
 - `bengaluru/watch.json` lists the official pages to check and the values each page must still show.
 - The `Weekly contact check` GitHub Action runs every Monday at 09:00 IST. It opens each page in a browser and opens (or comments on) the issue "Contact check: official pages changed" when a value disappears or a new email address appears. It closes that issue once everything matches again.
+- The Karnataka government sites refuse connections from GitHub's US servers, so the weekly Action can only check the Sahaaya portal and the MLA list itself. The other 11 pages show up as "not checked" and don't open an issue. To check every page, run the same check from a computer in India: `npm i --no-save playwright && npx playwright install chromium && node tools/check-contacts.mjs`. It writes `contact-check.md`.
 - Instagram can't be checked automatically. Re-check Instagram handles by hand every few months, and after the GBA corporator elections.
 
 Every Instagram entry has a `status`:

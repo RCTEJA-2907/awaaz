@@ -43,8 +43,9 @@ for (const p of watch.pages) {
 }
 await browser.close();
 
-const flagged = results.filter(r => r.status !== 'ok');
-const lines = [`Contact check for **${city}** on ${today}: ${results.length - flagged.length} of ${results.length} pages unchanged.`, ''];
+const flagged = results.filter(r => r.status === 'changed' || r.status === 'new-info');
+const unreachable = results.filter(r => r.status === 'unreachable' || r.status.startsWith('http'));
+const lines = [`Contact check for **${city}** on ${today}: ${flagged.length} page(s) changed, ${unreachable.length} could not be opened from this machine.`, ''];
 for (const r of flagged) {
   lines.push(`### ${r.id}: ${r.status}`, `Page: ${r.url}  `, `Data: \`${r.dataPath}\``);
   if (r.missing.length) lines.push(`- No longer shown on the page: ${r.missing.map(v => `\`${v}\``).join(', ')}`);
@@ -52,7 +53,8 @@ for (const r of flagged) {
   if (r.error) lines.push(`- Error: ${r.error}`);
   lines.push('');
 }
+if (unreachable.length) lines.push(`Not checked (unreachable, often because Karnataka government sites refuse connections from outside India): ${unreachable.map(r => r.id).join(', ')}`, '');
 lines.push('When a value is confirmed, update the JSON, bump its `checked` date, add a `changelog` entry and regenerate `watch.json`.');
 writeFileSync('contact-check.md', lines.join('\n'));
 writeFileSync('contact-check.json', JSON.stringify({ city, date: today, results }, null, 2));
-console.log(`\n${flagged.length} page(s) flagged`);
+console.log(`\n${flagged.length} page(s) changed, ${unreachable.length} unreachable`);

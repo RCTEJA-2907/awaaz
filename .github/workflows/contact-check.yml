@@ -35,7 +35,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flagged=$(node -e "const r=require('./contact-check.json').results;console.log(r.filter(x=>x.status!=='ok').length)")
+          flagged=$(node -e "const r=require('./contact-check.json').results;console.log(r.filter(x=>x.status==='changed'||x.status==='new-info').length)")
           title="Contact check: official pages changed"
           num=$(gh issue list --state open --search "in:title \"$title\"" --json number -q '.[0].number')
           if [ "$flagged" -gt 0 ]; then
