@@ -2,6 +2,7 @@
 // POST /analyse  {images:[{mime,data}], lang, gps:{lat,lng}, area, city}
 //   -> {category, title, statement, area_guess}
 import Anthropic from '@anthropic-ai/sdk';
+import { submit, image, admin, refreshToken, igToken } from './instagram.js';
 
 const CATS = ['road', 'waste', 'water', 'light', 'noise', 'traffic', 'footpath', 'tree', 'other'];
 const LANGS = { en: 'English', kn: 'Kannada', hi: 'Hindi', ta: 'Tamil', te: 'Telugu', ml: 'Malayalam', mr: 'Marathi', bn: 'Bengali' };
@@ -61,11 +62,24 @@ async function draft(env, req) {
 }
 
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(refreshToken(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url), origin = request.headers.get('Origin') || '';
     const h = cors(origin, env);
     if (request.method === 'OPTIONS') return new Response(null, { status: h ? 204 : 403, headers: h || {} });
-    if (url.pathname === '/health') return json({ ok: true, ai: !!env.ANTHROPIC_API_KEY, model: env.CLAUDE_MODEL }, 200, h || {});
+    if (url.pathname === '/health') return json({ ok: true, ai: !!env.ANTHROPIC_API_KEY, model: env.CLAUDE_MODEL, instagram: !!(env.STORE && await igToken(env)), review: env.AUTO_PUBLISH !== 'true' }, 200, h || {});
+    if (url.pathname.startsWith('/img/') && request.method === 'GET') return image(env, url.pathname.slice(5));
+    if (url.pathname === '/admin') return admin(env, url.origin, request);
+    if (url.pathname === '/post' && request.method === 'POST') {
+      if (!h) return json({ error: 'origin_not_allowed' }, 403, {});
+      if (!env.STORE) return json({ error: 'storage_not_configured' }, 503, h);
+      if (env.RL) { const { success } = await env.RL.limit({ key: 'post:' + (request.headers.get('CF-Connecting-IP') || 'anon') }); if (!success) return json({ error: 'rate_limited' }, 429, h); }
+      let body; try { body = await request.json(); } catch { return json({ error: 'bad_json' }, 400, h); }
+      const [status, out] = await submit(env, url.origin, body);
+      return json(out, status, h);
+    }
     if (url.pathname !== '/analyse' || request.method !== 'POST') return json({ error: 'not_found' }, 404, h || {});
     if (!h) return json({ error: 'origin_not_allowed' }, 403, {});
     if (!env.ANTHROPIC_API_KEY) return json({ error: 'ai_not_configured' }, 503, h);
