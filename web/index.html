@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Awaaz</title>
+<meta name="claude:search" content="Awaaz is a civic reporting website where anyone can raise a concern about a local problem such as potholes, garbage, noise or traffic. You add photos, AI drafts a problem statement, then a click-through checklist helps you file it with officials from your own email, WhatsApp and grievance portal, ending with a public Instagram post. Road-sign yellow and black design, available in English, Kannada and Hindi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Baloo+Tamma+2:wght@600;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f3f1ea);--mute:light-dark(#5b5b55,#a9a79d);
+--sign:#ffd23f;--signink:#141414;--red:light-dark(#d7261e,#ff5a4f);--card:light-dark(#f6f4ee,#1c1c1a);--line:light-dark(#dedbd0,#33322e);
+--hd:'Baloo 2','Baloo Tamma 2',system-ui,sans-serif;--bd:'Noto Sans','Noto Sans Kannada','Noto Sans Devanagari',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--bd);overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800}
+h2{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+p{margin:0 0 1em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+button,.btn{font:600 16px/1 var(--bd);min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pri{background:var(--signink);color:var(--sign);border-color:var(--signink)}
+:root .sign .pri{background:var(--signink);color:var(--sign)}
+.ghost{border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:16px/1.4 var(--bd);width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label{display:block;font-weight:600;margin:14px 0 6px}
+small,.mute{color:var(--mute);font-size:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sign);color:var(--signink);border-bottom:3px solid var(--signink)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 28px/1 var(--hd);display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--signink)}
+.logo svg{width:34px;height:34px}
+nav .sp{flex:1}
+.langs{display:flex;border:2px solid var(--signink);border-radius:10px;overflow:hidden}
+.langs button{border:0;border-radius:0;min-height:40px;padding:0 12px;background:transparent;color:var(--signink);font-size:15px}
+.langs button[aria-pressed=true]{background:var(--signink);color:var(--sign)}
+
+/* hero */
+.sign{background:var(--sign);color:var(--signink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero .cta .pri{min-height:58px;font-size:19px;padding:0 28px}
+.hero .cta .ghost{border-color:var(--signink);background:transparent;color:var(--signink)}
+.pilot{display:inline-block;background:var(--signink);color:var(--sign);padding:4px 12px;border-radius:99px;font-size:14px;margin-bottom:14px}
+
+/* app shell */
+.app{background:var(--bg);color:var(--ink);border:3px solid var(--signink);border-radius:22px;box-shadow:10px 10px 0 var(--signink);overflow:hidden}
+.app header{display:flex;gap:6px;padding:14px 16px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.dot{flex:1 1 0;height:6px;border-radius:9px;background:var(--line)}
+.dot.on{background:var(--red)}
+.app .body{padding:18px 18px 22px;min-height:440px}
+.app .foot{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.drop{border:3px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;display:block;font-weight:400;margin:0}
+.drop strong{display:block;font:800 22px/1.1 var(--hd);margin-bottom:6px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;border-radius:99px;background:#000a;color:#fff;border:0;font-size:18px}
+.note{background:var(--card);border-left:5px solid var(--red);padding:12px 14px;border-radius:8px;margin:12px 0;font-size:15px}
+.note.warn{background:var(--sign);color:var(--signink);border-left-color:var(--signink);font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.spin{display:flex;align-items:center;gap:12px;padding:30px 0}
+.spin i{width:26px;height:26px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--red);animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin i{animation:none}}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.step{border:2px solid var(--line);border-radius:14px;padding:14px}
+.step.cur{border-color:var(--ink)}
+.step.done{opacity:.75}
+.step .h{display:flex;gap:10px;align-items:center}
+.step .h b{flex:1;font-family:var(--hd);font-size:19px}
+.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:var(--card);white-space:nowrap}
+.tag.ok{background:#1f8a4c;color:#fff}.tag.sk{background:var(--line)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.acts button,.acts .btn{min-height:44px;font-size:15px;padding:0 14px}
+.confirm{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+pre.msg{white-space:pre-wrap;font:14px/1.5 var(--bd);background:var(--card);padding:10px;border-radius:8px;max-height:150px;overflow:auto;margin:10px 0 0}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;border-radius:12px}
+.car>*{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--card)}
+.carnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
+.carnav button{min-height:40px}
+.ig{border:2px solid var(--line);border-radius:14px;padding:12px}
+.ig .who{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+.ig .who span{width:30px;height:30px;border-radius:50%;background:var(--sign);border:2px solid var(--signink)}
+.check{display:flex;gap:10px;align-items:center;font-weight:400}
+.check input{width:22px;height:22px}
+
+/* how */
+.how ol{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.how li{border-top:4px solid var(--ink);padding-top:12px;counter-increment:s}
+.how li::before{content:counter(s);font:800 44px/1 var(--hd);color:var(--red);display:block;margin-bottom:6px}
+.cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cats span{border:2px solid var(--ink);border-radius:99px;padding:6px 16px;font-weight:600}
+.dark{background:var(--signink);color:#f3f1ea}
+.dark .mute{color:#b7b5aa}
+.dark .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.dark b{display:block;font:800 22px/1.1 var(--hd);color:var(--sign);margin-bottom:6px}
+footer{background:var(--sign);color:var(--signink);border-top:3px solid var(--signink)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}.dark .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}.app{box-shadow:6px 6px 0 var(--signink)}.app .body{padding:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="Awaaz home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 15h7l13-8v26l-13-8H6z" fill="#141414"/><path d="M13 25l3 9h4l-2-9" fill="#141414"/><path d="M30 13c3 2 3 12 0 14M33 9c6 4 6 18 0 22" stroke="#d7261e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <span data-t="brand">Awaaz</span>
+  </a>
+  <span class="sp"></span>
+  <div class="langs" role="group" aria-label="Language">
+    <button id="l-en" data-l="en">English</button><button id="l-kn" data-l="kn">ಕನ್ನಡ</button><button id="l-hi" data-l="hi">हिन्दी</button>
+  </div>
+</div></nav>
+
+<section class="band sign hero" id="top"><div class="wrap">
+  <div>
+    <span class="pilot" data-t="pilot">Pilot: Bengaluru</span>
+    <h1 data-t="h1">Your street. Your photos. Your voice.</h1>
+    <p class="lead" data-t="lead">Spot a pothole, a garbage pile, a broken streetlight or noise that won't stop? Raise it in two minutes. We draft the complaint, you send it from your own accounts, and we put it on public record.</p>
+    <div class="cta">
+      <button class="pri" id="go" data-t="raise">Raise a concern</button>
+      <a class="btn ghost" href="#how" data-t="howlink">How it works</a>
+    </div>
+  </div>
+  <div class="app" id="app" aria-live="polite">
+    <header id="dots"></header>
+    <div class="body" id="view"></div>
+  </div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap">
+  <h2 data-t="howh">Four steps from photo to public record</h2>
+  <ol>
+    <li><h3 data-t="s1h">Add photos</h3><p data-t="s1p">Take or upload pictures. If your phone saved the location, we read it from the photo.</p></li>
+    <li><h3 data-t="s2h">Confirm the draft</h3><p data-t="s2p">AI writes the problem statement and picks the issue type. You check it and fix anything.</p></li>
+    <li><h3 data-t="s3h">File it yourself</h3><p data-t="s3p">A checklist opens your email, WhatsApp and the city's grievance portal with the text ready. You attach photos and send.</p></li>
+    <li><h3 data-t="s4h">Go public</h3><p data-t="s4p">Our Instagram page posts your photos and tags the area's MLA and officials. You can be tagged too.</p></li>
+  </ol>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div><b data-t="p1h">Sent from you, not us</b><span class="mute" data-t="p1p">Complaints go from your own email and phone, so officials see a real resident. We never send in your name.</span></div>
+  <div><b data-t="p2h">Free to use</b><span class="mute" data-t="p2p">No sign-up, no fees. Your draft stays on your device until you send it.</span></div>
+  <div><b data-t="p3h">Every city next</b><span class="mute" data-t="p3p">Starting with Bengaluru. Each new city gets its own officials, portals and languages.</span></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span class="logo" style="font-size:22px">Awaaz</span>
+  <small style="color:inherit" data-t="foot">Pilot preview. Official contacts are being verified before launch.</small>
+</div></footer>
+
+<script>
+{
+/* ---------- config: city channels (move to JSON per city later) ---------- */
+const CITY = {
+  name: {en:'Bengaluru', kn:'ಬೆಂಗಳೂರು', hi:'बेंगलुरु'},
+  sahaaya: {url:'https://site.bbmp.gov.in/', phone:'1533'},
+  wasteWa: '919448197197',
+  trafficX: 'blrcitytraffic',
+  police: '112',
+  igPage: '@awaaz',
+  acs: ['Anekal','B.T.M. Layout','Bangalore South','Basavanagudi','Bommanahalli','Byatarayanapura','C.V. Raman Nagar','Chamrajpet','Chickpet','Dasarahalli','Gandhi Nagar','Govindraj Nagar','Hebbal','Jayanagar','K.R. Pura','Mahadevapura','Mahalakshmi Layout','Malleshwaram','Padmanabhanagar','Pulakeshinagar','Rajaji Nagar','Rajarajeshwari Nagar','Sarvagnanagar','Shanti Nagar','Shivajinagar','Vijay Nagar','Yelahanka','Yeshwanthpur']
+};
+const CATS = ['road','waste','water','light','noise','traffic','footpath','tree','other'];
+// which filing steps each issue type gets; instagram is always last
+const ROUTES = {
+  road:['email','sahaaya','share'], waste:['wasteWa','sahaaya','email'], water:['sahaaya','email','share'],
+  light:['sahaaya','email','share'], noise:['police','email','share'], traffic:['trafficX','police','share'],
+  footpath:['sahaaya','email','share'], tree:['sahaaya','email','share'], other:['sahaaya','email','share']
+};
+
+/* ---------- strings ---------- */
+const T = {
+en:{brand:'Awaaz',pilot:'Pilot: Bengaluru',h1:'Your street. Your photos. Your voice.',lead:"Spot a pothole, a garbage pile, a broken streetlight or noise that won't stop? Raise it in two minutes. We draft the complaint, you send it from your own accounts, and we put it on public record.",raise:'Raise a concern',howlink:'How it works',howh:'Four steps from photo to public record',
+s1h:'Add photos',s1p:'Take or upload pictures. If your phone saved the location, we read it from the photo.',s2h:'Confirm the draft',s2p:'AI writes the problem statement and picks the issue type. You check it and fix anything.',s3h:'File it yourself',s3p:"A checklist opens your email, WhatsApp and the city's grievance portal with the text ready. You attach photos and send.",s4h:'Go public',s4p:"Our Instagram page posts your photos and tags the area's MLA and officials. You can be tagged too.",
+p1h:'Sent from you, not us',p1p:'Complaints go from your own email and phone, so officials see a real resident. We never send in your name.',p2h:'Free to use',p2p:'No sign-up, no fees. Your draft stays on your device until you send it.',p3h:'Every city next',p3p:'Starting with Bengaluru. Each new city gets its own officials, portals and languages.',foot:'Pilot preview. Official contacts are being verified before launch.',
+c_road:'Roads and potholes',c_waste:'Garbage',c_water:'Water and drains',c_light:'Streetlights',c_noise:'Noise',c_traffic:'Traffic',c_footpath:'Footpaths',c_tree:'Trees',c_other:'Something else',
+startH:'What needs fixing?',startP:'Start with a photo. Clear, close and wide shots work best.',
+photoH:'Add photos of the problem',drop:'Take or choose photos',dropP:'Up to 6 photos. One close-up and one wide shot help the most.',keep:'Keep these photos on your phone. You will attach them yourself to each message.',gps:'Location found in photo',nogps:'No location in these photos. You can type the area next.',
+next:'Next',back:'Back',analyse:'Analyse photos',analysing:'Reading your photos and drafting the complaint…',aiOff:'AI drafting is not available here, so fill in the details below.',aiFail:'We could not draft it automatically. Fill in the details below.',
+confH:'Check the draft',cat:'Issue type',title:'Short title',stmt:'Problem statement',area:'Area or street',areaPh:'e.g. 80 Feet Road, Koramangala 4th Block',land:'Nearest landmark',landPh:'e.g. opposite Sony Signal',ac:'Assembly constituency',acNo:'Not sure',name:'Your name (goes in your messages)',namePh:'Optional',confirm:'Looks right, continue',
+chkH:'File your complaint',chkP:'Do each step from your own phone or email. Tell us when it is sent, or skip it.',sent:'Yes, I sent it',skip:'Skip',done:'Sent',skipped:'Skipped',copy:'Copy text',copied:'Copied',open:'Open',
+attach:'Attach your photos before you press send. The message is ready, but photos must be added by you.',didSend:'Did you send it?',
+st_email:'Email the officials',st_emailP:'Opens your email app with the subject and message filled in. Add the officials\' address from the list below.',st_emailTo:'Zone engineer address: being verified for the pilot. Until then, send to your corporation\'s published grievance email.',
+st_sahaaya:'Register on the city grievance portal',st_sahaayaP:'Copy the text, open the portal, paste it into a new complaint and upload your photos. You can also call helpline 1533.',
+st_share:'Share with your neighbours on WhatsApp',st_shareP:'Opens WhatsApp with the message ready. Pick your residents\' group or neighbours.',
+st_wasteWa:'Send to the garbage complaint WhatsApp',st_wasteWaP:'Opens a chat with the city waste helpline, 94481 97197, with the message ready.',
+st_trafficX:'Tag Bengaluru Traffic Police on X',st_trafficXP:'Opens X with a post addressed to @blrcitytraffic. Add your photos before posting.',
+st_police:'Call the police helpline',st_policeP:'For noise at night or a traffic danger, call 112 and give the location below.',call:'Call 112',
+igH:'Last step: go public',igP:'Our page posts this carousel and tags the officials. This step happens even if you skipped some above.',tagMe:'Tag me too',igHandle:'Your Instagram handle',post:'Post on Awaaz',posted:'Queued for our Instagram page',postedP:'Preview only: posting from the Awaaz page switches on once the page and its account are set up. Your report summary is below.',prev:'Previous',nxt:'Next',
+filed:'Filed through',none:'no official channel yet',newR:'Raise another concern',summary:'Report summary',
+msgDear:'Dear Sir/Madam,',msgIntro:'I am a resident and I would like to report a civic problem that needs attention.',msgIssue:'Issue',msgLoc:'Location',msgMap:'Map',msgAsk:'I have attached photos. Please look into this, share the complaint number and let me know when it will be fixed.',msgReg:'Regards,',msgVia:'Reported with Awaaz',msgSubj:'Complaint',cardBy:'Reported by a resident via Awaaz'},
+kn:{brand:'ಆವಾಜ್',pilot:'ಪ್ರಾಯೋಗಿಕ: ಬೆಂಗಳೂರು',h1:'ನಿಮ್ಮ ಬೀದಿ. ನಿಮ್ಮ ಫೋಟೋ. ನಿಮ್ಮ ಧ್ವನಿ.',lead:'ಗುಂಡಿ, ಕಸದ ರಾಶಿ, ಕೆಟ್ಟ ಬೀದಿದೀಪ ಅಥವಾ ನಿಲ್ಲದ ಶಬ್ದ ಕಂಡಿತೇ? ಎರಡು ನಿಮಿಷದಲ್ಲಿ ದೂರು ನೀಡಿ. ನಾವು ದೂರನ್ನು ಬರೆಯುತ್ತೇವೆ, ನೀವು ನಿಮ್ಮ ಖಾತೆಗಳಿಂದ ಕಳುಹಿಸುತ್ತೀರಿ, ಮತ್ತು ನಾವು ಅದನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ದಾಖಲಿಸುತ್ತೇವೆ.',raise:'ದೂರು ನೀಡಿ',howlink:'ಇದು ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ',howh:'ಫೋಟೋದಿಂದ ಸಾರ್ವಜನಿಕ ದಾಖಲೆಗೆ ನಾಲ್ಕು ಹಂತಗಳು',
+s1h:'ಫೋಟೋ ಸೇರಿಸಿ',s1p:'ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ನಿಮ್ಮ ಫೋನ್ ಸ್ಥಳವನ್ನು ಉಳಿಸಿದ್ದರೆ, ನಾವು ಅದನ್ನು ಫೋಟೋದಿಂದ ಓದುತ್ತೇವೆ.',s2h:'ಕರಡನ್ನು ದೃಢೀಕರಿಸಿ',s2p:'AI ಸಮಸ್ಯೆಯ ವಿವರಣೆ ಬರೆದು ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ ಆರಿಸುತ್ತದೆ. ನೀವು ಪರಿಶೀಲಿಸಿ ತಿದ್ದಿ.',s3h:'ನೀವೇ ದೂರು ಸಲ್ಲಿಸಿ',s3p:'ಪಟ್ಟಿಯು ನಿಮ್ಮ ಇಮೇಲ್, ವಾಟ್ಸ್‌ಆ್ಯಪ್ ಮತ್ತು ನಗರದ ದೂರು ಪೋರ್ಟಲ್ ಅನ್ನು ಸಿದ್ಧ ಪಠ್ಯದೊಂದಿಗೆ ತೆರೆಯುತ್ತದೆ. ನೀವು ಫೋಟೋ ಲಗತ್ತಿಸಿ ಕಳುಹಿಸಿ.',s4h:'ಸಾರ್ವಜನಿಕಗೊಳಿಸಿ',s4p:'ನಮ್ಮ ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಪುಟ ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ಪೋಸ್ಟ್ ಮಾಡಿ ಆ ಪ್ರದೇಶದ ಶಾಸಕರು ಮತ್ತು ಅಧಿಕಾರಿಗಳನ್ನು ಟ್ಯಾಗ್ ಮಾಡುತ್ತದೆ. ನಿಮ್ಮನ್ನೂ ಟ್ಯಾಗ್ ಮಾಡಬಹುದು.',
+p1h:'ನಿಮ್ಮಿಂದಲೇ ಕಳುಹಿಸಲಾಗುತ್ತದೆ',p1p:'ದೂರುಗಳು ನಿಮ್ಮ ಸ್ವಂತ ಇಮೇಲ್ ಮತ್ತು ಫೋನ್‌ನಿಂದ ಹೋಗುತ್ತವೆ, ಹಾಗಾಗಿ ಅಧಿಕಾರಿಗಳಿಗೆ ನಿಜವಾದ ನಿವಾಸಿ ಕಾಣುತ್ತಾರೆ. ನಾವು ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಏನನ್ನೂ ಕಳುಹಿಸುವುದಿಲ್ಲ.',p2h:'ಉಚಿತ',p2p:'ನೋಂದಣಿ ಇಲ್ಲ, ಶುಲ್ಕ ಇಲ್ಲ. ನೀವು ಕಳುಹಿಸುವವರೆಗೆ ಕರಡು ನಿಮ್ಮ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.',p3h:'ಮುಂದೆ ಎಲ್ಲ ನಗರಗಳು',p3p:'ಬೆಂಗಳೂರಿನಿಂದ ಆರಂಭ. ಪ್ರತಿ ಹೊಸ ನಗರಕ್ಕೆ ಅದರದೇ ಅಧಿಕಾರಿಗಳು, ಪೋರ್ಟಲ್‌ಗಳು ಮತ್ತು ಭಾಷೆಗಳು.',foot:'ಪ್ರಾಯೋಗಿಕ ಮುನ್ನೋಟ. ಬಿಡುಗಡೆಗೆ ಮುನ್ನ ಅಧಿಕೃತ ಸಂಪರ್ಕಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ.',
+c_road:'ರಸ್ತೆ ಮತ್ತು ಗುಂಡಿಗಳು',c_waste:'ಕಸ',c_water:'ನೀರು ಮತ್ತು ಚರಂಡಿ',c_light:'ಬೀದಿದೀಪ',c_noise:'ಶಬ್ದ',c_traffic:'ಸಂಚಾರ',c_footpath:'ಪಾದಚಾರಿ ಮಾರ್ಗ',c_tree:'ಮರಗಳು',c_other:'ಬೇರೆ ಏನಾದರೂ',
+startH:'ಏನು ಸರಿಪಡಿಸಬೇಕು?',startP:'ಒಂದು ಫೋಟೋದಿಂದ ಆರಂಭಿಸಿ. ಹತ್ತಿರದ ಮತ್ತು ದೂರದ ಸ್ಪಷ್ಟ ಫೋಟೋಗಳು ಉತ್ತಮ.',
+photoH:'ಸಮಸ್ಯೆಯ ಫೋಟೋಗಳನ್ನು ಸೇರಿಸಿ',drop:'ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಆರಿಸಿ',dropP:'6 ಫೋಟೋಗಳವರೆಗೆ. ಒಂದು ಹತ್ತಿರದ ಮತ್ತು ಒಂದು ದೂರದ ಫೋಟೋ ಹೆಚ್ಚು ಸಹಾಯಕ.',keep:'ಈ ಫೋಟೋಗಳನ್ನು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಇಟ್ಟುಕೊಳ್ಳಿ. ಪ್ರತಿ ಸಂದೇಶಕ್ಕೂ ನೀವೇ ಅವುಗಳನ್ನು ಲಗತ್ತಿಸಬೇಕು.',gps:'ಫೋಟೋದಲ್ಲಿ ಸ್ಥಳ ಸಿಕ್ಕಿದೆ',nogps:'ಈ ಫೋಟೋಗಳಲ್ಲಿ ಸ್ಥಳ ಇಲ್ಲ. ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಪ್ರದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು.',
+next:'ಮುಂದೆ',back:'ಹಿಂದೆ',analyse:'ಫೋಟೋ ವಿಶ್ಲೇಷಿಸಿ',analysing:'ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ಓದಿ ದೂರು ಬರೆಯಲಾಗುತ್ತಿದೆ…',aiOff:'ಇಲ್ಲಿ AI ಕರಡು ಲಭ್ಯವಿಲ್ಲ, ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ತುಂಬಿ.',aiFail:'ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕರಡು ಮಾಡಲಾಗಲಿಲ್ಲ. ಕೆಳಗಿನ ವಿವರಗಳನ್ನು ತುಂಬಿ.',
+confH:'ಕರಡನ್ನು ಪರಿಶೀಲಿಸಿ',cat:'ಸಮಸ್ಯೆಯ ಪ್ರಕಾರ',title:'ಚಿಕ್ಕ ಶೀರ್ಷಿಕೆ',stmt:'ಸಮಸ್ಯೆಯ ವಿವರಣೆ',area:'ಪ್ರದೇಶ ಅಥವಾ ರಸ್ತೆ',areaPh:'ಉದಾ: 80 ಅಡಿ ರಸ್ತೆ, ಕೋರಮಂಗಲ 4ನೇ ಬ್ಲಾಕ್',land:'ಹತ್ತಿರದ ಹೆಗ್ಗುರುತು',landPh:'ಉದಾ: ಸೋನಿ ಸಿಗ್ನಲ್ ಎದುರು',ac:'ವಿಧಾನಸಭಾ ಕ್ಷೇತ್ರ',acNo:'ಗೊತ್ತಿಲ್ಲ',name:'ನಿಮ್ಮ ಹೆಸರು (ನಿಮ್ಮ ಸಂದೇಶಗಳಲ್ಲಿ ಬರುತ್ತದೆ)',namePh:'ಐಚ್ಛಿಕ',confirm:'ಸರಿಯಾಗಿದೆ, ಮುಂದುವರಿಸಿ',
+chkH:'ನಿಮ್ಮ ದೂರು ಸಲ್ಲಿಸಿ',chkP:'ಪ್ರತಿ ಹಂತವನ್ನು ನಿಮ್ಮ ಫೋನ್ ಅಥವಾ ಇಮೇಲ್‌ನಿಂದ ಮಾಡಿ. ಕಳುಹಿಸಿದಾಗ ತಿಳಿಸಿ, ಅಥವಾ ಬಿಟ್ಟುಬಿಡಿ.',sent:'ಹೌದು, ಕಳುಹಿಸಿದೆ',skip:'ಬಿಟ್ಟುಬಿಡಿ',done:'ಕಳುಹಿಸಲಾಗಿದೆ',skipped:'ಬಿಡಲಾಗಿದೆ',copy:'ಪಠ್ಯ ನಕಲಿಸಿ',copied:'ನಕಲಿಸಲಾಗಿದೆ',open:'ತೆರೆಯಿರಿ',
+attach:'ಕಳುಹಿಸುವ ಮೊದಲು ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ಲಗತ್ತಿಸಿ. ಸಂದೇಶ ಸಿದ್ಧವಿದೆ, ಆದರೆ ಫೋಟೋಗಳನ್ನು ನೀವೇ ಸೇರಿಸಬೇಕು.',didSend:'ನೀವು ಕಳುಹಿಸಿದಿರಾ?',
+st_email:'ಅಧಿಕಾರಿಗಳಿಗೆ ಇಮೇಲ್ ಮಾಡಿ',st_emailP:'ವಿಷಯ ಮತ್ತು ಸಂದೇಶ ತುಂಬಿದ ನಿಮ್ಮ ಇಮೇಲ್ ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ. ಕೆಳಗಿನ ಅಧಿಕಾರಿಗಳ ವಿಳಾಸ ಸೇರಿಸಿ.',st_emailTo:'ವಲಯ ಎಂಜಿನಿಯರ್ ವಿಳಾಸ: ಪ್ರಾಯೋಗಿಕಕ್ಕಾಗಿ ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ. ಅಲ್ಲಿಯವರೆಗೆ ನಿಮ್ಮ ನಗರ ಪಾಲಿಕೆಯ ಪ್ರಕಟಿತ ದೂರು ಇಮೇಲ್‌ಗೆ ಕಳುಹಿಸಿ.',
+st_sahaaya:'ನಗರದ ದೂರು ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ದಾಖಲಿಸಿ',st_sahaayaP:'ಪಠ್ಯ ನಕಲಿಸಿ, ಪೋರ್ಟಲ್ ತೆರೆಯಿರಿ, ಹೊಸ ದೂರಿನಲ್ಲಿ ಅಂಟಿಸಿ ಮತ್ತು ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ. ಸಹಾಯವಾಣಿ 1533ಗೂ ಕರೆ ಮಾಡಬಹುದು.',
+st_share:'ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ನಲ್ಲಿ ನೆರೆಹೊರೆಯವರೊಂದಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ',st_shareP:'ಸಿದ್ಧ ಸಂದೇಶದೊಂದಿಗೆ ವಾಟ್ಸ್‌ಆ್ಯಪ್ ತೆರೆಯುತ್ತದೆ. ನಿವಾಸಿಗಳ ಗುಂಪು ಅಥವಾ ನೆರೆಹೊರೆಯವರನ್ನು ಆರಿಸಿ.',
+st_wasteWa:'ಕಸದ ದೂರಿನ ವಾಟ್ಸ್‌ಆ್ಯಪ್‌ಗೆ ಕಳುಹಿಸಿ',st_wasteWaP:'ನಗರದ ಕಸ ಸಹಾಯವಾಣಿ 94481 97197 ಜೊತೆ ಸಿದ್ಧ ಸಂದೇಶದೊಂದಿಗೆ ಚಾಟ್ ತೆರೆಯುತ್ತದೆ.',
+st_trafficX:'X ನಲ್ಲಿ ಬೆಂಗಳೂರು ಸಂಚಾರ ಪೊಲೀಸರನ್ನು ಟ್ಯಾಗ್ ಮಾಡಿ',st_trafficXP:'@blrcitytraffic ಗೆ ಉದ್ದೇಶಿಸಿದ ಪೋಸ್ಟ್‌ನೊಂದಿಗೆ X ತೆರೆಯುತ್ತದೆ. ಪೋಸ್ಟ್ ಮಾಡುವ ಮೊದಲು ಫೋಟೋ ಸೇರಿಸಿ.',
+st_police:'ಪೊಲೀಸ್ ಸಹಾಯವಾಣಿಗೆ ಕರೆ ಮಾಡಿ',st_policeP:'ರಾತ್ರಿ ಶಬ್ದ ಅಥವಾ ಸಂಚಾರ ಅಪಾಯಕ್ಕೆ 112 ಗೆ ಕರೆ ಮಾಡಿ ಕೆಳಗಿನ ಸ್ಥಳ ತಿಳಿಸಿ.',call:'112 ಗೆ ಕರೆ ಮಾಡಿ',
+igH:'ಕೊನೆಯ ಹಂತ: ಸಾರ್ವಜನಿಕಗೊಳಿಸಿ',igP:'ನಮ್ಮ ಪುಟ ಈ ಕ್ಯಾರೊಸೆಲ್ ಪೋಸ್ಟ್ ಮಾಡಿ ಅಧಿಕಾರಿಗಳನ್ನು ಟ್ಯಾಗ್ ಮಾಡುತ್ತದೆ. ಮೇಲಿನ ಕೆಲವು ಹಂತಗಳನ್ನು ಬಿಟ್ಟಿದ್ದರೂ ಇದು ನಡೆಯುತ್ತದೆ.',tagMe:'ನನ್ನನ್ನೂ ಟ್ಯಾಗ್ ಮಾಡಿ',igHandle:'ನಿಮ್ಮ ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಹೆಸರು',post:'ಆವಾಜ್‌ನಲ್ಲಿ ಪೋಸ್ಟ್ ಮಾಡಿ',posted:'ನಮ್ಮ ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್ ಪುಟಕ್ಕೆ ಸೇರಿಸಲಾಗಿದೆ',postedP:'ಮುನ್ನೋಟ ಮಾತ್ರ: ಆವಾಜ್ ಪುಟ ಮತ್ತು ಖಾತೆ ಸಿದ್ಧವಾದ ಬಳಿಕ ಪೋಸ್ಟಿಂಗ್ ಆರಂಭವಾಗುತ್ತದೆ. ನಿಮ್ಮ ದೂರಿನ ಸಾರಾಂಶ ಕೆಳಗಿದೆ.',prev:'ಹಿಂದಿನದು',nxt:'ಮುಂದಿನದು',
+filed:'ಸಲ್ಲಿಸಿದ್ದು',none:'ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಕೃತ ಮಾರ್ಗ ಇಲ್ಲ',newR:'ಇನ್ನೊಂದು ದೂರು ನೀಡಿ',summary:'ದೂರಿನ ಸಾರಾಂಶ',
+msgDear:'ಮಾನ್ಯರೇ,',msgIntro:'ನಾನು ಇಲ್ಲಿನ ನಿವಾಸಿ. ಗಮನ ಹರಿಸಬೇಕಾದ ನಾಗರಿಕ ಸಮಸ್ಯೆಯೊಂದನ್ನು ವರದಿ ಮಾಡಲು ಬಯಸುತ್ತೇನೆ.',msgIssue:'ಸಮಸ್ಯೆ',msgLoc:'ಸ್ಥಳ',msgMap:'ನಕ್ಷೆ',msgAsk:'ಫೋಟೋಗಳನ್ನು ಲಗತ್ತಿಸಿದ್ದೇನೆ. ದಯವಿಟ್ಟು ಪರಿಶೀಲಿಸಿ, ದೂರು ಸಂಖ್ಯೆ ತಿಳಿಸಿ ಮತ್ತು ಯಾವಾಗ ಸರಿಪಡಿಸಲಾಗುವುದು ಎಂದು ತಿಳಿಸಿ.',msgReg:'ವಂದನೆಗಳೊಂದಿಗೆ,',msgVia:'ಆವಾಜ್ ಮೂಲಕ ವರದಿ ಮಾಡಲಾಗಿದೆ',msgSubj:'ದೂರು',cardBy:'ಆವಾಜ್ ಮೂಲಕ ನಿವಾಸಿಯೊಬ್ಬರ ವರದಿ'},
+hi:{brand:'आवाज़',pilot:'पायलट: बेंगलुरु',h1:'आपकी गली. आपकी तस्वीरें. आपकी आवाज़.',lead:'गड्ढा, कूड़े का ढेर, खराब स्ट्रीटलाइट या रुकने वाला शोर दिखा? दो मिनट में शिकायत करें. हम शिकायत लिखते हैं, आप अपने खातों से भेजते हैं, और हम इसे सार्वजनिक रिकॉर्ड पर लाते हैं.',raise:'शिकायत दर्ज करें',howlink:'यह कैसे काम करता है',howh:'तस्वीर से सार्वजनिक रिकॉर्ड तक चार कदम',
+s1h:'तस्वीरें जोड़ें',s1p:'तस्वीर लें या अपलोड करें. अगर फ़ोन ने लोकेशन सेव की है, तो हम उसे तस्वीर से पढ़ लेते हैं.',s2h:'मसौदे की पुष्टि करें',s2p:'AI समस्या का विवरण लिखता है और समस्या का प्रकार चुनता है. आप जाँचें और सुधारें.',s3h:'खुद शिकायत भेजें',s3p:'एक चेकलिस्ट आपका ईमेल, व्हाट्सऐप और शहर का शिकायत पोर्टल तैयार टेक्स्ट के साथ खोलती है. आप तस्वीरें जोड़कर भेजें.',s4h:'सार्वजनिक करें',s4p:'हमारा इंस्टाग्राम पेज आपकी तस्वीरें पोस्ट करता है और इलाके के विधायक और अधिकारियों को टैग करता है. आपको भी टैग किया जा सकता है.',
+p1h:'आपकी ओर से, हमारी नहीं',p1p:'शिकायतें आपके अपने ईमेल और फ़ोन से जाती हैं, ताकि अधिकारी एक असली निवासी को देखें. हम आपके नाम से कुछ नहीं भेजते.',p2h:'मुफ़्त',p2p:'कोई साइन-अप नहीं, कोई शुल्क नहीं. भेजने तक मसौदा आपके डिवाइस पर ही रहता है.',p3h:'आगे हर शहर',p3p:'बेंगलुरु से शुरुआत. हर नए शहर के अपने अधिकारी, पोर्टल और भाषाएँ.',foot:'पायलट पूर्वावलोकन. लॉन्च से पहले आधिकारिक संपर्कों की जाँच हो रही है.',
+c_road:'सड़कें और गड्ढे',c_waste:'कूड़ा',c_water:'पानी और नाली',c_light:'स्ट्रीटलाइट',c_noise:'शोर',c_traffic:'ट्रैफ़िक',c_footpath:'फ़ुटपाथ',c_tree:'पेड़',c_other:'कुछ और',
+startH:'क्या ठीक करना है?',startP:'एक तस्वीर से शुरू करें. पास से और दूर से साफ़ तस्वीरें सबसे अच्छी रहती हैं.',
+photoH:'समस्या की तस्वीरें जोड़ें',drop:'तस्वीर लें या चुनें',dropP:'6 तस्वीरों तक. एक पास की और एक दूर की तस्वीर सबसे ज़्यादा मदद करती है.',keep:'ये तस्वीरें अपने फ़ोन में रखें. हर संदेश में इन्हें आपको खुद जोड़ना होगा.',gps:'तस्वीर में लोकेशन मिली',nogps:'इन तस्वीरों में लोकेशन नहीं है. अगले चरण में इलाका टाइप कर सकते हैं.',
+next:'आगे',back:'पीछे',analyse:'तस्वीरों का विश्लेषण करें',analysing:'आपकी तस्वीरें पढ़कर शिकायत लिखी जा रही है…',aiOff:'यहाँ AI मसौदा उपलब्ध नहीं है, नीचे विवरण भरें.',aiFail:'अपने आप मसौदा नहीं बन सका. नीचे विवरण भरें.',
+confH:'मसौदा जाँचें',cat:'समस्या का प्रकार',title:'छोटा शीर्षक',stmt:'समस्या का विवरण',area:'इलाका या सड़क',areaPh:'जैसे: 80 फ़ीट रोड, कोरमंगला 4th ब्लॉक',land:'नज़दीकी पहचान',landPh:'जैसे: सोनी सिग्नल के सामने',ac:'विधानसभा क्षेत्र',acNo:'पता नहीं',name:'आपका नाम (आपके संदेशों में जाएगा)',namePh:'वैकल्पिक',confirm:'सही है, आगे बढ़ें',
+chkH:'अपनी शिकायत भेजें',chkP:'हर कदम अपने फ़ोन या ईमेल से करें. भेजने पर बताएँ, या छोड़ दें.',sent:'हाँ, भेज दिया',skip:'छोड़ें',done:'भेजा गया',skipped:'छोड़ा गया',copy:'टेक्स्ट कॉपी करें',copied:'कॉपी हो गया',open:'खोलें',
+attach:'भेजने से पहले अपनी तस्वीरें जोड़ें. संदेश तैयार है, पर तस्वीरें आपको खुद जोड़नी होंगी.',didSend:'क्या आपने भेज दिया?',
+st_email:'अधिकारियों को ईमेल करें',st_emailP:'विषय और संदेश भरा हुआ आपका ईमेल ऐप खुलता है. नीचे दिए अधिकारियों का पता जोड़ें.',st_emailTo:'ज़ोन इंजीनियर का पता: पायलट के लिए जाँच जारी है. तब तक अपने नगर निगम के प्रकाशित शिकायत ईमेल पर भेजें.',
+st_sahaaya:'शहर के शिकायत पोर्टल पर दर्ज करें',st_sahaayaP:'टेक्स्ट कॉपी करें, पोर्टल खोलें, नई शिकायत में पेस्ट करें और तस्वीरें अपलोड करें. हेल्पलाइन 1533 पर भी कॉल कर सकते हैं.',
+st_share:'व्हाट्सऐप पर पड़ोसियों से साझा करें',st_shareP:'तैयार संदेश के साथ व्हाट्सऐप खुलता है. अपना निवासी ग्रुप या पड़ोसी चुनें.',
+st_wasteWa:'कूड़ा शिकायत व्हाट्सऐप पर भेजें',st_wasteWaP:'शहर की कूड़ा हेल्पलाइन 94481 97197 के साथ तैयार संदेश वाली चैट खुलती है.',
+st_trafficX:'X पर बेंगलुरु ट्रैफ़िक पुलिस को टैग करें',st_trafficXP:'@blrcitytraffic को संबोधित पोस्ट के साथ X खुलता है. पोस्ट करने से पहले तस्वीरें जोड़ें.',
+st_police:'पुलिस हेल्पलाइन पर कॉल करें',st_policeP:'रात के शोर या ट्रैफ़िक खतरे के लिए 112 पर कॉल करें और नीचे दी लोकेशन बताएँ.',call:'112 पर कॉल करें',
+igH:'आखिरी कदम: सार्वजनिक करें',igP:'हमारा पेज यह कैरोसेल पोस्ट करके अधिकारियों को टैग करता है. ऊपर कुछ कदम छोड़े हों तब भी यह होता है.',tagMe:'मुझे भी टैग करें',igHandle:'आपका इंस्टाग्राम हैंडल',post:'आवाज़ पर पोस्ट करें',posted:'हमारे इंस्टाग्राम पेज की कतार में जोड़ा गया',postedP:'केवल पूर्वावलोकन: आवाज़ पेज और खाता तैयार होने पर पोस्टिंग शुरू होगी. आपकी शिकायत का सारांश नीचे है.',prev:'पिछला',nxt:'अगला',
+filed:'इनके ज़रिए भेजा',none:'अभी कोई आधिकारिक माध्यम नहीं',newR:'एक और शिकायत करें',summary:'शिकायत का सारांश',
+msgDear:'महोदय/महोदया,',msgIntro:'मैं यहाँ का निवासी हूँ और एक नागरिक समस्या की ओर आपका ध्यान दिलाना चाहता/चाहती हूँ.',msgIssue:'समस्या',msgLoc:'स्थान',msgMap:'नक्शा',msgAsk:'मैंने तस्वीरें संलग्न की हैं. कृपया इसे देखें, शिकायत संख्या बताएँ और बताएँ कि यह कब ठीक होगा.',msgReg:'सादर,',msgVia:'आवाज़ के माध्यम से दर्ज',msgSubj:'शिकायत',cardBy:'आवाज़ के ज़रिए एक निवासी की रिपोर्ट'}
+};
+
+/* ---------- state ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang = store.get('awaaz.lang', 'en');
+const S = {step:0, photos:[], gps:null, draft:{cat:'road',title:'',stmt:'',area:'',land:'',ac:'',name:store.get('awaaz.name','')}, ai:'', done:{}, ig:{tag:false,handle:''}, posted:false, cur:0};
+const t = k => (T[lang][k] ?? T.en[k] ?? k);
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('#cats').innerHTML = CATS.map(c => `<span>${esc(t('c_'+c))}</span>`).join('');
+  render();
+}
+
+/* ---------- EXIF GPS reader (JPEG) ---------- */
+async function readGps(file){
+  try{
+    const b = new DataView(await file.slice(0, 131072).arrayBuffer());
+    if (b.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while (o < b.byteLength - 4){
+      const m = b.getUint16(o), len = b.getUint16(o+2);
+      if (m === 0xFFE1 && b.getUint32(o+4) === 0x45786966){
+        const t0 = o + 10, le = b.getUint16(t0) === 0x4949;
+        const u16 = p => b.getUint16(p, le), u32 = p => b.getUint32(p, le);
+        const ifd0 = t0 + u32(t0+4); let gpsOff = 0;
+        for (let i = 0, n = u16(ifd0); i < n; i++){ const e = ifd0 + 2 + i*12; if (u16(e) === 0x8825) gpsOff = u32(e+8); }
+        if (!gpsOff) return null;
+        const g = t0 + gpsOff, tags = {};
+        for (let i = 0, n = u16(g); i < n; i++){
+          const e = g + 2 + i*12, tag = u16(e), type = u16(e+2);
+          if (type === 2) tags[tag] = String.fromCharCode(b.getUint8(e+8));
+          if (type === 5){ const p = t0 + u32(e+8); tags[tag] = [0,1,2].map(k => u32(p+k*8) / u32(p+k*8+4)); }
+        }
+        if (!tags[2] || !tags[4]) return null;
+        const dms = a => a[0] + a[1]/60 + a[2]/3600;
+        const lat = dms(tags[2]) * (tags[1] === 'S' ? -1 : 1), lng = dms(tags[4]) * (tags[3] === 'W' ? -1 : 1);
+        return isFinite(lat) && isFinite(lng) && (lat || lng) ? {lat:+lat.toFixed(6), lng:+lng.toFixed(6)} : null;
+      }
+      o += 2 + len;
+    }
+  }catch(e){}
+  return null;
+}
+function shrink(file, max = 1024){
+  return new Promise(res => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => res({blob:b, url:c.toDataURL('image/jpeg', .85)}), 'image/jpeg', .85);
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); res(null); };
+    img.src = url;
+  });
+}
+
+/* ---------- messages ---------- */
+const mapUrl = () => S.gps ? `https://maps.google.com/?q=${S.gps.lat},${S.gps.lng}` : '';
+const place = () => [S.draft.area, S.draft.land].filter(Boolean).join(', ') + ', ' + CITY.name[lang];
+function message(short){
+  const d = S.draft, lines = [];
+  if (!short) lines.push(t('msgDear'), '', t('msgIntro'), '');
+  lines.push(`${t('msgIssue')}: ${t('c_'+d.cat)}${d.title ? ' – ' + d.title : ''}`, `${t('msgLoc')}: ${place()}`);
+  if (mapUrl()) lines.push(`${t('msgMap')}: ${mapUrl()}`);
+  if (d.ac) lines.push(`${t('ac')}: ${d.ac}`);
+  lines.push('', d.stmt);
+  if (!short) lines.push('', t('msgAsk'), '', t('msgReg'), d.name || '');
+  lines.push('', t('msgVia'));
+  return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+const subject = () => `${t('msgSubj')}: ${S.draft.title || t('c_'+S.draft.cat)} – ${S.draft.area || CITY.name[lang]}`;
+
+/* filing steps */
+function stepDefs(){
+  const enc = encodeURIComponent;
+  const D = {
+    email:{photo:true, text:()=>message(), acts:[{k:'open', href:()=>`mailto:?subject=${enc(subject())}&body=${enc(message())}`, label:'open'}], extra:()=>`<p class="mute" style="margin:8px 0 0">${esc(t('st_emailTo'))}</p>`},
+    sahaaya:{photo:true, text:()=>message(true), acts:[{copy:true},{href:()=>CITY.sahaaya.url, label:'open'}]},
+    share:{photo:true, text:()=>message(true), acts:[{href:()=>`https://wa.me/?text=${enc(message(true))}`, label:'open'}]},
+    wasteWa:{photo:true, text:()=>message(true), acts:[{href:()=>`https://wa.me/${CITY.wasteWa}?text=${enc(message(true))}`, label:'open'}]},
+    trafficX:{photo:true, text:()=>`@${CITY.trafficX} ${S.draft.title || t('c_traffic')} – ${place()} ${mapUrl()}`.trim(), acts:[{href:()=>`https://twitter.com/intent/tweet?text=${enc(`@${CITY.trafficX} ${S.draft.title || t('c_traffic')} – ${place()} ${mapUrl()}`.trim())}`, label:'open'}]},
+    police:{photo:false, text:()=>place() + (mapUrl() ? '\n' + mapUrl() : ''), acts:[{href:()=>`tel:${CITY.police}`, label:'call'}]}
+  };
+  return ROUTES[S.draft.cat].map(id => ({id, ...D[id]}));
+}
+
+/* ---------- AI draft ---------- */
+let samplePromise = null;
+const getSample = () => samplePromise ??= (window.claude?.use ? window.claude.use('sample').catch(() => null) : Promise.resolve(null));
+getSample();
+async function analyse(){
+  S.step = 2; S.ai = 'busy'; render();
+  const sample = await Promise.race([getSample(), new Promise(r => setTimeout(() => r(null), 15000))]);
+  if (!sample){ S.ai = 'off'; render(); return; }
+  try{
+    const lim = await sample.limits().catch(() => ({}));
+    const langName = {en:'English', kn:'Kannada', hi:'Hindi'}[lang];
+    const prompt = `You help a resident of ${CITY.name.en}, India report a civic problem to the city. Look at the attached photo(s).
+Return only JSON: {"category": one of ${JSON.stringify(CATS)}, "title": a factual title of at most 8 words, "statement": 2 to 3 plain sentences describing only what is visible, why it is a problem for residents (safety, health, access) and the fix requested, "area_guess": a street or area name ONLY if clearly readable on a sign in the photo, else ""}.
+Write title and statement in ${langName}. Do not invent details, names or numbers.${S.gps ? ` Photo GPS: ${S.gps.lat}, ${S.gps.lng}.` : ''}${S.draft.area ? ` Resident says the area is: ${S.draft.area}.` : ''}`;
+    const opts = {modelTier:'quick'};
+    if (lim.images) opts.images = S.photos.slice(0, 4).map(p => p.blob);
+    const r = await sample.json(prompt, opts);
+    if (r && CATS.includes(r.category)) S.draft.cat = r.category;
+    if (r?.title) S.draft.title = String(r.title).slice(0, 120);
+    if (r?.statement) S.draft.stmt = String(r.statement).slice(0, 1200);
+    if (r?.area_guess && !S.draft.area) S.draft.area = String(r.area_guess).slice(0, 120);
+    S.ai = 'ok';
+  }catch(e){ S.ai = e?.code === 'not_granted' ? 'off' : 'fail'; }
+  render();
+}
+
+/* ---------- summary card for the carousel ---------- */
+function card(){
+  const c = document.createElement('canvas'); c.width = c.height = 1080;
+  const x = c.getContext('2d'), d = S.draft;
+  x.fillStyle = '#ffd23f'; x.fillRect(0, 0, 1080, 1080);
+  x.fillStyle = '#141414'; x.fillRect(0, 900, 1080, 180);
+  x.fillStyle = '#d7261e'; x.fillRect(80, 90, 120, 14);
+  const wrap = (txt, y, size, w, max) => { x.font = size; const words = String(txt).split(' '); let line = '', n = 0;
+    for (const wd of words){ const tst = line ? line + ' ' + wd : wd; if (x.measureText(tst).width > w && line){ x.fillText(line, 80, y); y += parseInt(size.match(/(\d+)px/)[1]) * 1.2; line = wd; if (++n >= max) return y; } else line = tst; }
+    x.fillText(line, 80, y); return y + parseInt(size.match(/(\d+)px/)[1]) * 1.2; };
+  x.fillStyle = '#141414';
+  x.font = '600 36px "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",sans-serif'; x.fillText(t('c_'+d.cat), 80, 170);
+  let y = wrap(d.title || t('c_'+d.cat), 280, '800 84px "Baloo 2","Baloo Tamma 2",sans-serif', 920, 3);
+  y = wrap(place(), y + 20, '600 40px "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",sans-serif', 920, 2);
+  x.font = '400 34px "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",sans-serif';
+  x.fillText(new Date().toLocaleDateString(lang === 'en' ? 'en-IN' : lang + '-IN', {day:'numeric', month:'long', year:'numeric'}), 80, Math.min(y + 30, 860));
+  x.fillStyle = '#ffd23f'; x.font = '800 60px "Baloo 2",sans-serif'; x.fillText('Awaaz', 80, 1010);
+  x.font = '400 30px "Noto Sans","Noto Sans Kannada","Noto Sans Devanagari",sans-serif'; x.fillText(t('cardBy'), 330, 1005);
+  return c.toDataURL('image/jpeg', .9);
+}
+function caption(){
+  const d = S.draft, filed = stepDefs().filter(s => S.done[s.id] === 'sent').map(s => t('st_'+s.id));
+  const tags = ['MLA ' + (d.ac || CITY.name.en), 'Greater Bengaluru Authority'];
+  return [d.title || t('c_'+d.cat), place(), '', d.stmt, '', `${t('filed')}: ${filed.length ? filed.join(' · ') : t('none')}`, '',
+    `Tagging: ${tags.join(', ')}${S.ig.tag && S.ig.handle ? ' · @' + S.ig.handle.replace(/^@/, '') : ''}`, '#Awaaz #Bengaluru #' + d.cat].join('\n');
+}
+
+/* ---------- views ---------- */
+function dots(){ $('#dots').innerHTML = [0,1,2,3,4].map(i => `<span class="dot ${i <= S.step ? 'on' : ''}"></span>`).join(''); }
+function render(){
+  dots();
+  const v = $('#view'), d = S.draft;
+  if (S.step === 0){
+    v.innerHTML = `<h2>${esc(t('startH'))}</h2><p class="mute">${esc(t('startP'))}</p>
+      <div class="cats" style="margin:14px 0 20px">${CATS.slice(0,8).map(c => `<span>${esc(t('c_'+c))}</span>`).join('')}</div>
+      <button class="pri" id="b-start" style="width:100%;min-height:58px;font-size:19px">${esc(t('raise'))}</button>`;
+    $('#b-start').onclick = () => { S.step = 1; render(); };
+  }
+  else if (S.step === 1){
+    v.innerHTML = `<h2>${esc(t('photoH'))}</h2>
+      <label class="drop" for="f-photos"><strong>${esc(t('drop'))}</strong><span class="mute">${esc(t('dropP'))}</span></label>
+      <input id="f-photos" type="file" accept="image/*" multiple hidden>
+      <div class="thumbs">${S.photos.map((p,i) => `<div><img src="${p.url}" alt=""><button data-rm="${i}" aria-label="Remove">×</button></div>`).join('')}</div>
+      ${S.photos.length ? `<div class="note">${esc(S.gps ? t('gps') + ': ' + S.gps.lat + ', ' + S.gps.lng : t('nogps'))}</div><div class="note warn">${esc(t('keep'))}</div>` : ''}
+      <div class="foot"><button class="ghost" id="b-back">${esc(t('back'))}</button><button class="pri" id="b-an" ${S.photos.length ? '' : 'disabled'}>${esc(t('analyse'))}</button></div>`;
+    $('#f-photos').onchange = async e => {
+      for (const f of [...e.target.files].slice(0, 6 - S.photos.length)){
+        if (!S.gps) S.gps = await readGps(f);
+        const s = await shrink(f); if (s) S.photos.push(s);
+      }
+      render();
+    };
+    v.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { S.photos.splice(+b.dataset.rm, 1); if (!S.photos.length) S.gps = null; render(); });
+    $('#b-back').onclick = () => { S.step = 0; render(); };
+    $('#b-an').onclick = analyse;
+  }
+  else if (S.step === 2){
+    if (S.ai === 'busy'){ v.innerHTML = `<h2>${esc(t('confH'))}</h2><div class="spin"><i></i><span>${esc(t('analysing'))}</span></div>`; return; }
+    v.innerHTML = `<h2>${esc(t('confH'))}</h2>
+      ${S.ai === 'off' ? `<div class="note">${esc(t('aiOff'))}</div>` : S.ai === 'fail' ? `<div class="note">${esc(t('aiFail'))}</div>` : ''}
+      <label for="i-cat">${esc(t('cat'))}</label><select id="i-cat">${CATS.map(c => `<option value="${c}" ${c === d.cat ? 'selected' : ''}>${esc(t('c_'+c))}</option>`).join('')}</select>
+      <label for="i-title">${esc(t('title'))}</label><input id="i-title" value="${esc(d.title)}">
+      <label for="i-stmt">${esc(t('stmt'))}</label><textarea id="i-stmt">${esc(d.stmt)}</textarea>
+      <div class="row2"><div><label for="i-area">${esc(t('area'))}</label><input id="i-area" value="${esc(d.area)}" placeholder="${esc(t('areaPh'))}"></div>
+      <div><label for="i-land">${esc(t('land'))}</label><input id="i-land" value="${esc(d.land)}" placeholder="${esc(t('landPh'))}"></div></div>
+      ${S.gps ? `<p class="mute" style="margin:8px 0 0">${esc(t('gps'))}: <a href="${mapUrl()}" target="_blank" rel="noopener">${S.gps.lat}, ${S.gps.lng}</a></p>` : ''}
+      <div class="row2"><div><label for="i-ac">${esc(t('ac'))}</label><select id="i-ac"><option value="">${esc(t('acNo'))}</option>${CITY.acs.map(a => `<option ${a === d.ac ? 'selected' : ''}>${esc(a)}</option>`).join('')}</select></div>
+      <div><label for="i-name">${esc(t('name'))}</label><input id="i-name" value="${esc(d.name)}" placeholder="${esc(t('namePh'))}"></div></div>
+      <div class="foot"><button class="ghost" id="b-back">${esc(t('back'))}</button><button class="pri" id="b-ok">${esc(t('confirm'))}</button></div>`;
+    const sync = () => { d.cat = $('#i-cat').value; d.title = $('#i-title').value.trim(); d.stmt = $('#i-stmt').value.trim(); d.area = $('#i-area').value.trim(); d.land = $('#i-land').value.trim(); d.ac = $('#i-ac').value; d.name = $('#i-name').value.trim(); store.set('awaaz.name', d.name); $('#b-ok').disabled = !(d.stmt && d.area); };
+    v.querySelectorAll('input,select,textarea').forEach(el => el.oninput = sync); sync();
+    $('#b-back').onclick = () => { S.step = 1; render(); };
+    $('#b-ok').onclick = () => { S.step = 3; S.done = {}; S.cur = 0; render(); };
+  }
+  else if (S.step === 3){
+    const steps = stepDefs();
+    v.innerHTML = `<h2>${esc(t('chkH'))}</h2><p class="mute">${esc(t('chkP'))}</p><ol class="steps">${steps.map((s,i) => {
+      const st = S.done[s.id], cur = i === S.cur && !st;
+      return `<li class="step ${cur ? 'cur' : ''} ${st ? 'done' : ''}"><div class="h"><b>${esc(t('st_'+s.id))}</b>${st ? `<span class="tag ${st === 'sent' ? 'ok' : 'sk'}">${esc(t(st === 'sent' ? 'done' : 'skipped'))}</span>` : ''}</div>
+      ${cur ? `<p class="mute" style="margin:6px 0 0">${esc(t('st_'+s.id+'P'))}</p>${s.extra ? s.extra() : ''}
+        ${s.photo ? `<div class="note warn">${esc(t('attach'))}</div>` : ''}
+        <pre class="msg">${esc(s.text())}</pre>
+        <div class="acts">${s.acts.map((a,j) => a.copy ? `<button class="ghost" data-copy="${i}">${esc(t('copy'))}</button>` : `<a class="btn pri" href="${esc(a.href())}" target="_blank" rel="noopener">${esc(t(a.label))}</a>`).join('')}${s.acts.some(a => a.copy) ? '' : `<button class="ghost" data-copy="${i}">${esc(t('copy'))}</button>`}</div>
+        <div class="confirm"><strong>${esc(t('didSend'))}</strong><div class="acts"><button class="pri" data-yes="${s.id}">${esc(t('sent'))}</button><button class="ghost" data-skip="${s.id}">${esc(t('skip'))}</button></div></div>` : ''}
+      </li>`; }).join('')}
+      <li class="step ${S.cur >= steps.length ? 'cur' : ''}"><div class="h"><b>${esc(t('igH'))}</b></div></li></ol>
+      <div class="foot"><button class="ghost" id="b-back">${esc(t('back'))}</button><button class="pri" id="b-ig">${esc(t('igH'))}</button></div>`;
+    const adv = (id, val) => { S.done[id] = val; S.cur = steps.findIndex(s => !S.done[s.id]); if (S.cur < 0){ S.cur = steps.length; S.step = 4; } render(); };
+    v.querySelectorAll('[data-yes]').forEach(b => b.onclick = () => adv(b.dataset.yes, 'sent'));
+    v.querySelectorAll('[data-skip]').forEach(b => b.onclick = () => adv(b.dataset.skip, 'skip'));
+    v.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try{ await navigator.clipboard.writeText(steps[+b.dataset.copy].text()); b.textContent = t('copied'); }catch(e){ const r = document.createRange(); r.selectNodeContents(b.closest('.step').querySelector('pre')); getSelection().removeAllRanges(); getSelection().addRange(r); } });
+    $('#b-back').onclick = () => { S.step = 2; render(); };
+    $('#b-ig').onclick = () => { S.step = 4; render(); };
+  }
+  else if (S.step === 4){
+    const slides = [card(), ...S.photos.map(p => p.url)];
+    v.innerHTML = `<h2>${esc(t(S.posted ? 'posted' : 'igH'))}</h2><p class="mute">${esc(t(S.posted ? 'postedP' : 'igP'))}</p>
+      <div class="ig"><div class="who"><span></span>${esc(CITY.igPage)}</div>
+      <div class="car" id="car" tabindex="0">${slides.map(s => `<img src="${s}" alt="">`).join('')}</div>
+      <div class="carnav"><button class="ghost" id="c-p">${esc(t('prev'))}</button><small id="c-n">1 / ${slides.length}</small><button class="ghost" id="c-x">${esc(t('nxt'))}</button></div>
+      <pre class="msg" style="max-height:none">${esc(caption())}</pre></div>
+      ${S.posted ? `<div class="foot"><button class="pri" id="b-new">${esc(t('newR'))}</button></div>` : `
+      <label class="check"><input type="checkbox" id="i-tag" ${S.ig.tag ? 'checked' : ''}> ${esc(t('tagMe'))}</label>
+      ${S.ig.tag ? `<label for="i-h">${esc(t('igHandle'))}</label><input id="i-h" value="${esc(S.ig.handle)}" placeholder="@">` : ''}
+      <div class="foot"><button class="ghost" id="b-back">${esc(t('back'))}</button><button class="pri" id="b-post">${esc(t('post'))}</button></div>`}`;
+    const car = $('#car'), go = k => { const i = Math.round(car.scrollLeft / car.clientWidth) + k; car.scrollTo({left: Math.max(0, i) * car.clientWidth, behavior:'smooth'}); };
+    $('#c-p').onclick = () => go(-1); $('#c-x').onclick = () => go(1);
+    car.onkeydown = e => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); };
+    car.onscroll = () => $('#c-n').textContent = `${Math.round(car.scrollLeft / car.clientWidth) + 1} / ${slides.length}`;
+    if (S.posted){ $('#b-new').onclick = () => { Object.assign(S, {step:1, photos:[], gps:null, ai:'', done:{}, posted:false, cur:0, ig:{tag:false,handle:''}}); Object.assign(S.draft, {cat:'road',title:'',stmt:'',area:'',land:'',ac:''}); render(); }; return; }
+    $('#i-tag').onchange = e => { S.ig.tag = e.target.checked; render(); };
+    if ($('#i-h')) $('#i-h').oninput = e => { S.ig.handle = e.target.value.trim(); v.querySelector('pre.msg').textContent = caption(); };
+    $('#b-back').onclick = () => { S.step = 3; render(); };
+    $('#b-post').onclick = () => { S.posted = true; render(); };
+  }
+}
+
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; store.set('awaaz.lang', lang); applyLang(); });
+$('#go').onclick = () => { S.step = Math.max(1, S.step); render(); $('#app').scrollIntoView({behavior:'smooth', block:'start'}); };
+applyLang();
+document.fonts?.ready?.then(() => { if (S.step === 4) render(); });
+}
+</script>
+</body>
+</html>
