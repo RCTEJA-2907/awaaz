@@ -442,7 +442,7 @@ function geoSummary(){
   return bits.length ? bits.join(' · ') : '';
 }
 /* Awaaz API (Cloudflare Worker, see worker/). Empty = not deployed yet. */
-const AI_API = '';
+const AI_API = 'https://awaaz.ramcharanteja2907.workers.dev';
 const b64 = blob => new Promise(res => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => res(''); r.readAsDataURL(blob); });
 const applyDraft = r => {
   if (r && CATS.includes(r.category)) S.draft.cat = r.category;
