@@ -20,3 +20,9 @@ Prototype. Not yet real:
 ## Run locally
 
 Open `web/index.html` in a browser, or serve the folder: `npx serve web`.
+
+## Hosting
+
+GitHub Pages, deployed by `.github/workflows/pages.yml` on every push to `main` that touches `web/`. One-time setup: Settings → Pages → Source: GitHub Actions.
+
+Secrets (AI keys, Instagram token) never go in this repo. They will live in a free serverless backend (planned: Cloudflare Workers) that the site calls.
